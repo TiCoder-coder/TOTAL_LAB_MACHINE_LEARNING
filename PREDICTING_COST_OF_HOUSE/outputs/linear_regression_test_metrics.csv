@@ -1,0 +1,5 @@
+metric,value,meaning
+MAE,47642.29532400341,Average absolute prediction error in house-price units.
+RMSE,65027.109137868385,Large-error-sensitive average error.
+R2,0.6787723241052237,Explained variance on the held-out test set.
+MAPE (%),28.39036487240265,Average absolute percentage error.

@@ -1,0 +1,4 @@
+﻿limitation,explanation,recommended_action
+Unsupervised labels,Cluster labels are not ground-truth classes; they require business interpretation and monitoring.,Use personas and KPIs to validate whether each segment is useful in campaigns.
+K-Means geometry,K-Means assumes centroid-based cluster structure and can be sensitive to scaling and feature selection.,Keep preprocessing fixed and review feature importance/profile changes when updating the model.
+Validation scope,"Validation and test stability are internal checks, not proof of future production stability.",Monitor cluster distribution drift when new customer data arrives.

@@ -1,0 +1,14 @@
+decision_item,value
+Selected FINAL_K,2
+Selection method,Automatic weighted score with business interpretability
+Final selection score,0.864334
+Silhouette score,0.409863
+Davies-Bouldin score,0.97322
+Calinski-Harabasz score,1610.62523
+Inertia,1686.536226
+Balance ratio,0.781312
+Smallest cluster percent,43.8616
+Largest cluster percent,56.1384
+Empty cluster count,0
+K-Means iterations,5
+Fit time seconds,0.258

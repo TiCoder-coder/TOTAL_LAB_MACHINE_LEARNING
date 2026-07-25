@@ -1,0 +1,2 @@
+feature,imputer_strategy,train_imputer_value,onehot_categories,n_onehot_columns
+No categorical clustering features selected,Not applied,Not fitted,Not applied,0

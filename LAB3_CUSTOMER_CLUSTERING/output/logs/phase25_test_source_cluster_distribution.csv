@@ -1,0 +1,7 @@
+split,cluster,Cluster_Label,customers,percent,is_missing_cluster
+internal_test,0,Cluster 0,177,79.0179,False
+internal_test,1,Cluster 1,47,20.9821,False
+external_test,0,Cluster 0,3889,89.6496,False
+external_test,1,Cluster 1,449,10.3504,False
+augmented_test,0,Cluster 0,1192,26.1289,False
+augmented_test,1,Cluster 1,3370,73.8711,False

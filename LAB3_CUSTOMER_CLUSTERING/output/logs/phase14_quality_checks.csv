@@ -1,0 +1,12 @@
+check,value,critical
+Phase 19 completed before Phase 20,True,True
+Final K-Means model is fitted,True,True
+Final K-Means model has FINAL_K centroids,True,True
+Train labels match train rows,True,True
+Validation labels match validation rows,True,True
+Test labels match test rows,True,True
+Internal metrics table is available,True,True
+Distribution table covers all splits and clusters,True,True
+Distribution percentages sum to approximately 100 by split,True,True
+Stability decision table is available,True,True
+Overall stability status was created,True,True

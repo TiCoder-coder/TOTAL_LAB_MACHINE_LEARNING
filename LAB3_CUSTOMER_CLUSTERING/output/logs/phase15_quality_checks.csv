@@ -1,0 +1,11 @@
+check,value,critical
+Phase 20 completed before Phase 21,True,True
+Clustered result dataframe is available,True,True
+Cluster column exists,True,True
+Observed cluster count equals FINAL_K,True,True
+Cluster profile table is available,True,True
+Persona table is available,True,True
+Recommendation table is available,True,True
+Every cluster has at least one customer,True,True
+Cluster percentages sum to approximately 100,True,True
+Phase 21 does not refit clustering model,True,True

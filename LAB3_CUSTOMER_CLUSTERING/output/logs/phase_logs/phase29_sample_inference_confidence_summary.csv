@@ -1,0 +1,7 @@
+﻿metric,value,interpretation
+n_scored_rows,12.0,Number of raw rows scored by the inference helper.
+observed_clusters,2.0,Number of clusters present in this inference batch.
+mean_centroid_distance,1.0902284997010048,Lower usually means closer to assigned centroid.
+median_centroid_distance,1.1036880106776974,Typical distance from assigned centroid.
+mean_confidence_proxy,0.3474838210400462,"Margin between nearest and second-nearest centroid, scaled by second-nearest distance; higher is clearer assignment."
+min_confidence_proxy,0.22301852621979446,Lowest assignment confidence in the demo batch.

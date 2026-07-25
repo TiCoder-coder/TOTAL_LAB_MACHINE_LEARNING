@@ -1,0 +1,7 @@
+﻿decision_item,value,reason
+Selected final model,K-Means,The project now uses K-Means as the only operational clustering model.
+External model comparison,Not used,External clustering model evaluation was removed per project scope.
+FINAL_K,2,Carried from the K search and final K selection phases.
+Test silhouette,0.27666,Primary holdout metric from the final K-Means model.
+Test Davies-Bouldin,1.437962,Lower is better; evaluated on the final augmented test set.
+Decision score,0.970742,"K-Means-only readiness score from metric availability, test signal, balance, and interpretability."

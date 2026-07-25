@@ -1,0 +1,9 @@
+split,cluster,Cluster_Label,customers,percent,is_missing_in_split
+train,0,Cluster 0,1006,56.1384,False
+train,1,Cluster 1,786,43.8616,False
+validation,0,Cluster 0,136,60.7143,False
+validation,1,Cluster 1,88,39.2857,False
+test,0,Cluster 0,1192,26.1289,False
+test,1,Cluster 1,3370,73.8711,False
+full,0,Cluster 0,5626,85.5275,False
+full,1,Cluster 1,952,14.4725,False

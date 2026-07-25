@@ -1,0 +1,2 @@
+feature_to_drop,feature_to_keep,abs_r,r,reason
+MntWines,TotalSpent_Raw,0.8903,0.8903,"r=+0.890 (|r|=0.890) - TotalSpent_Raw la engineered aggregate, giu TotalSpent_Raw de tranh multi-collinearity"

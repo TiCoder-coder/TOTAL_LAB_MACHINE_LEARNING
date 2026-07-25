@@ -1,0 +1,18 @@
+metric,value,interpretation
+n_clusters (default),8,sklearn KMeans default = 8 (KHONG phai FINAL_K).
+init (default),k-means++,k-means++ initialization.
+n_init (default),10,"10 trials, keep best (lowest inertia)."
+max_iter (default),300,300 iterations.
+n_train_samples,1792,Train set size.
+n_features (after preprocess),3,Numeric-only features after median imputation + StandardScaler.
+fit_time_sec,0.052,TIET KIEM TAI NGUYEN check (nguyen tac 3).
+memory_mb (X_train),0.041,Input matrix memory.
+silhouette_score,0.308621,Rating: trung_binh (0.25<S<=0.5)
+silhouette_rating,trung_binh (0.25<S<=0.5),5-tier per sep's threshold.
+davies_bouldin_score,1.046408,Rating: trung_binh (1.0<=DB<1.5)
+davies_bouldin_rating,trung_binh (1.0<=DB<1.5),5-tier per sep's threshold.
+calinski_harabasz_score,1088.468341,Rating: tot (0.5<CH/n<=1.0)
+calinski_harabasz_rating,tot (0.5<CH/n<=1.0),5-tier per sep's threshold.
+inertia,607.8877,Within-cluster sum of squared distances.
+stability_ari_mean,0.9669,Mean ARI across 5 random seeds (NEN TANG CAI TIEN).
+stability_ari_std,0.0082,Stability of KMeans default (lower = more stable).

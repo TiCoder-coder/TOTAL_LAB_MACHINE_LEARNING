@@ -1,0 +1,78 @@
+@startuml
+title Sơ đồ hoạt động bước Feature Engineering
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultTextAlignment center
+
+skinparam activity {
+  BackgroundColor #EAF4FF
+  BorderColor #2F80ED
+  FontColor #102A43
+  StartColor #16A085
+  EndColor #111111
+  DiamondBackgroundColor #FFF4CC
+  DiamondBorderColor #D68910
+  HorizontalAlignment center
+}
+
+start
+
+:Input dữ liệu sau tiền xử lý;
+
+partition "1. Text Feature Engineering" #EAF4FF {
+  :Tách từng từ trong văn bản ra;
+
+  :Xây dựng unigram vocabulary từ train set\nn = 1, min_df = 2,\nmax_features = 3500,\nprefix = "uni";
+
+  :Xây dựng danh sách các từ/cụm từ\nđược chọn làm feature\nprefix = "uni", prefix = "bi";
+
+  :Gộp vocabulary\nunigram_vocab + bigram_vocab;
+
+  :Chuyển text thành\nn-gram count matrix;
+
+  :Biến đổi text count\nlog(1 + count);
+
+  :Tạo X_train_text,\nX_val_text,\nX_test_text;
+}
+
+partition "2. Keyword Signal Engineering" #EFFFFB {
+  :Định nghĩa các keyword spam patterns:\nfree, win, prize, claim,\nurgent, cash, offer,\ncall, click, account;
+
+  :Kiểm tra mỗi email\ncó chứa keyword không\nregex matching;
+
+  :Tạo keyword binary matrix\n1 = có keyword\n0 = không có keyword;
+
+  :Tạo X_train_keyword,\nX_val_keyword,\nX_test_keyword;
+}
+
+partition "3. Numeric Signal Engineering" #FFF7E6 {
+  :Định nghĩa numeric features\nhas_url, has_number,\ndigit_count, special_char_count,\nexclamation_count, uppercase_ratio,\nmodel_length, is_length_outlier,\nwords_removed_by_cap;
+
+  :Biến đổi numeric features bằng\nlog(1 + value);
+
+  :Tạo X_train_numeric,\nX_val_numeric,\nX_test_numeric;
+}
+
+partition "4. Ghép ma trận đặc trưng cuối" #F3EFFF {
+  :Ghép ngang\ncác nhóm feature\nX = [text + keyword + numeric];
+
+  :Ép kiểu dữ liệu\nvề float32;
+}
+
+partition "5. Tạo nhãn và kiểm tra chất lượng" #F0FFF4 {
+  :Tạo y_train, y_val, y_test\ntừ cột label;
+
+  :Kiểm tra xem số dòng có khớp với số email không,\nsố cột feature có đúng không;
+
+  :Kiểm tra feature có âm không;
+
+  :Kiểm tra có NaN không;
+}
+
+:Output cuối cùng\nX_train, X_val, X_test,\ny_train, y_val, y_test;
+
+stop
+
+@enduml

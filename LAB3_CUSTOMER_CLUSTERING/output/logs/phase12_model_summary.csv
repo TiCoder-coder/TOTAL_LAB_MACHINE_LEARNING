@@ -1,0 +1,13 @@
+item,value
+Final model,KMeans
+FINAL_K,2
+n_init,50
+max_iter,500
+algorithm,lloyd
+random_state,42
+actual_iterations,7
+train_inertia,5034.925352
+processed_feature_count,4
+raw_clustering_feature_count,4
+fit_scope,Train only
+prediction_scope,Train / Validation / Test / Full

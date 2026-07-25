@@ -1,0 +1,3 @@
+cluster,top_positive_features,top_negative_features
+0,"Living_With_Partner=0.67, DealPurchaseRatio=0.55, Education_Group_Graduate=0.49, NumWebVisitsMonth=0.44, Children=0.42, Is_Parent=0.41","TotalSpent=-0.68, Income_Capped=-0.60, NumCatalogPurchases=-0.59, MntWines=-0.58, TotalPurchases=-0.58, MntMeatProducts=-0.56"
+1,"TotalSpent=1.06, Income_Capped=0.93, NumCatalogPurchases=0.92, MntWines=0.90, TotalPurchases=0.90, MntMeatProducts=0.88","DealPurchaseRatio=-0.86, NumWebVisitsMonth=-0.69, Children=-0.66, Is_Parent=-0.65, Family_Size=-0.58, NumDealsPurchases=-0.20"

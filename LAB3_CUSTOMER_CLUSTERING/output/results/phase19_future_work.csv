@@ -1,0 +1,6 @@
+future_work,purpose,priority
+Deploy segmentation to marketing dashboard,"Allow business users to filter customers by cluster, persona, spending, and campaign response.",High
+Run A/B testing for each persona,Validate whether different marketing messages improve conversion for each cluster.,High
+Add customer lifetime value features,Improve segmentation by including long-term value and retention behavior.,Medium-High
+Retrain model periodically,Keep clusters updated when new customer behavior appears.,Medium-High
+Compare with Gaussian Mixture or Hierarchical Clustering,Check whether alternative clustering structures produce more interpretable segments.,Medium

@@ -1,0 +1,210 @@
+@startuml
+title Flowchart vòng lặp Optuna Tuning cho Complement Naive Bayes
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing true
+skinparam roundcorner 18
+
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam defaultTextAlignment center
+
+skinparam title {
+  FontName "Segoe UI Semibold"
+  FontSize 24
+  FontColor #0B1F5C
+}
+
+skinparam activity {
+  BackgroundColor #EAF4FF
+  BorderColor #2F80ED
+  FontColor #102A43
+  FontName "Segoe UI"
+  FontSize 13
+  FontStyle plain
+  HorizontalAlignment center
+  StartColor #16A085
+  EndColor #111111
+  DiamondBackgroundColor #FFF4CC
+  DiamondBorderColor #D68910
+}
+
+skinparam partition {
+  BackgroundColor #F8FBFF
+  BorderColor #2F5D8C
+  FontColor #0B1F5C
+  FontName "Segoe UI Semibold"
+  FontSize 15
+  FontStyle bold
+}
+
+skinparam arrow {
+  Color #1F5FA8
+  Thickness 1.5
+}
+
+start
+
+:Khởi tạo cấu hình Optuna;
+:OPTUNA_RANDOM_STATE = RANDOM_STATE;
+:N_OPTUNA_TRIALS = 20;
+:OPTIMIZE_METRIC = validation_f1;
+
+:Định nghĩa TUNING_DEFAULT_PARAMS\nalpha, threshold, min_df,\nmax_unigram_features,\nuse_bigram, use_keyword_features,\nuse_numeric_features, use_length_cap...;
+
+:Khởi tạo TPESampler\nseed = OPTUNA_RANDOM_STATE;
+
+:Create study\nstudy_name = spam_email_nb_tuning\ndirection = maximize;
+
+partition "Vòng lặp Optuna Study" #EAF4FF {
+
+  repeat
+
+    :Bắt đầu một trial mới;
+
+    partition "1. Gợi ý bộ tham số cho trial" #EFFFFB {
+      :Optuna suggest parameters;
+
+      :Gợi ý model params\nalpha;
+
+      :Gợi ý decision threshold\nthreshold;
+
+      :Gợi ý text params\nmin_df,\nmax_unigram_features,\ntext_feature_mode;
+
+      :Gợi ý nhóm feature\nuse_bigram,\nuse_keyword_features,\nuse_numeric_features,\nuse_length_cap;
+
+      if (use_bigram?) then (Có)
+        :Gợi ý max_bigram_features;
+      else (Không)
+        :max_bigram_features = 0;
+      endif
+
+      if (use_keyword_features?) then (Có)
+        :Gợi ý keyword_group_weight;
+      else (Không)
+        :keyword_group_weight = 0.0;
+      endif
+
+      if (use_numeric_features?) then (Có)
+        :Gợi ý numeric_group_weight;
+      else (Không)
+        :numeric_group_weight = 0.0;
+      endif
+
+      if (use_length_cap?) then (Có)
+        :Gợi ý cap_quantile\n0.98 / 0.99 / 0.995;
+      else (Không)
+        :cap_quantile = None;
+      endif
+
+      :Hoàn thiện trial_params\ncomplete_tuning_params();
+    }
+
+    partition "2. Build feature matrix theo params" #FFF7E6 {
+      if (use_length_cap?) then (Có)
+        :Tính cap_word_limit từ train set\nquantile(clean_length, cap_quantile);
+
+        :Cap email quá dài\nmodel_text = cap_text_to_max_words();
+      else (Không)
+        :model_text = clean_text;
+        :Không cap độ dài;
+      endif
+
+      :Tạo train_prepared và val_prepared;
+
+      :Build unigram vocabulary từ train_prepared\nn = 1,\nmin_df,\nmax_unigram_features;
+
+      if (use_bigram?) then (Có)
+        :Build bigram vocabulary từ train_prepared\nn = 2,\nmax_bigram_features;
+      else (Không)
+        :bigram_vocab = {};
+      endif
+
+      :Gộp vocab\nunigram_vocab + bigram_vocab;
+
+      :Tạo text count matrix\ncho train và validation;
+
+      :Transform text features\ncount / binary / log_count;
+
+      if (use_keyword_features?) then (Có)
+        :Tạo keyword_signal_matrix\nvà nhân keyword_group_weight;
+      else (Không)
+        :Bỏ qua keyword features;
+      endif
+
+      if (use_numeric_features?) then (Có)
+        :Fit numeric stats trên train;
+        :Tạo numeric_signal_matrix\nvà nhân numeric_group_weight;
+      else (Không)
+        :Bỏ qua numeric features;
+      endif
+
+      :Ghép ngang các nhóm feature\nnp.hstack();
+
+      :Output X_train_trial,\nX_val_trial,\ntrial_metadata;
+    }
+
+    partition "3. Train và đánh giá trial" #F3EFFF {
+      :Khởi tạo ComplementNaiveBayes\nalpha = trial_params["alpha"];
+
+      :Train model\ntrial_model.fit(X_train_trial, y_train);
+
+      :Dự đoán xác suất validation\ntrial_model.predict_proba(X_val_trial);
+
+      :Lấy xác suất class Spam\ntrial_val_spam_proba;
+
+      :Áp dụng threshold\nP(Spam) >= threshold => Spam\nngược lại => Ham;
+
+      :Tính metrics trên validation\naccuracy, precision, recall, f1;
+
+      :score = validation_f1;
+    }
+
+    partition "4. Lưu kết quả trial" #F0FFF4 {
+      :Lưu user_attrs\nvalidation_accuracy,\nvalidation_precision,\nvalidation_recall,\nvalidation_f1,\ntotal_features,\ncap_word_limit;
+
+      :Giải phóng bộ nhớ\ndel trial objects\ngc.collect();
+
+      :Return score cho Optuna\nscore = validation_f1;
+    }
+
+  repeat while (Đã đủ 20 trials?) is (Chưa)
+  -> Đủ;
+
+}
+
+partition "5. Chọn cấu hình tốt nhất" #FFF0F0 {
+  :Lấy best_trial\nstudy.best_trial;
+
+  :Lấy best_optuna_params\ncomplete_tuning_params(best_trial.params);
+
+  :Lưu best_alpha,\nbest_threshold,\nbest_validation_f1;
+}
+
+partition "6. Rebuild feature matrix cuối cùng" #F5F0FF {
+  :Build lại feature matrix\nbằng best_optuna_params;
+
+  :Tạo X_train,\nX_val,\nX_test cuối cùng;
+
+  :Lưu metadata cuối\nunigram_vocab,\nbigram_vocab,\nvocab,\nnumeric_stats,\ncap_word_limit;
+
+  :Cập nhật biến pipeline\nTEXT_FEATURE_MODE,\nMIN_DF,\nMAX_UNIGRAM_FEATURES,\nMAX_BIGRAM_FEATURES;
+}
+
+partition "7. Tổng hợp và hiển thị kết quả" #EFFFF4 {
+  :Tạo optuna_trials_summary\ntrial, validation_f1,\nprecision, recall,\ntotal_features;
+
+  :Tạo bảng best parameters\nalpha, threshold,\nmin_df, vocabulary,\nfeature groups,\ncap settings;
+
+  :Vẽ biểu đồ\nOptuna Validation F1 by Trial;
+
+  :Tạo feature_counts_summary\nUnigram, Bigram,\nKeyword, Numeric, Total;
+
+  :Kiểm tra chất lượng feature\nnon-negative và NaN;
+}
+
+:Output cuối cùng\nbest_optuna_params,\nbest_alpha,\nbest_threshold,\nX_train, X_val, X_test;
+
+stop
+
+@enduml

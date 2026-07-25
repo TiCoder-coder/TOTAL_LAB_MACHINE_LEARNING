@@ -1,0 +1,7 @@
+reason_group,decision_point,selected_k_value,interpretation
+Model quality,Silhouette score,0.409863,Higher = better. 5-tier rating (theo sep): S<0: rat_te | 0<S<=0.25: kem | 0.25<S<=0.5: trung_binh | 0.5<S<=0.75: tot | S>0.75: rat_tot. Do ca COHESION (NOI TAI) va SEPARATION (NGOAI LAI).
+Model quality,Davies-Bouldin score,0.97322,Lower = better separation. 5-tier rating (theo sep): DB<0.5: rat_tot | 0.5<=DB<1.0: tot | 1.0<=DB<1.5: trung_binh | 1.5<=DB<2.0: kem | DB>=2.0: rat_te.
+Model quality,Calinski-Harabasz score,1610.62523,Higher = better (between/within dispersion ratio). 5-tier rating (theo sep): CH/n>1.0: rat_tot | 0.5<CH/n<=1.0: tot | 0.2<CH/n<=0.5: trung_binh | 0.1<CH/n<=0.2: kem | CH/n<=0.1: rat_te.
+Business usability,Cluster balance,0.781312,Avoids extremely small customer groups that are hard to use for marketing actions.
+Business usability,Smallest cluster percent,43.8616,Checks whether the smallest segment is still meaningful enough for interpretation.
+Operational clarity,Number of customer segments,2.0,"A moderate number of clusters is easier to explain, name, and convert into marketing strategies."

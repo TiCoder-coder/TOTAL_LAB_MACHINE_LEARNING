@@ -1,0 +1,14 @@
+{
+    "phase": "Phase 20 — Stability Check",
+    "created_at": "2026-07-10T02:41:13.990283",
+    "final_k": 2,
+    "overall_stability_status": "Needs Review",
+    "overall_stability_level": "Unstable / High drift signal",
+    "warning_count": 4,
+    "high_severity_count": 2,
+    "phase14_warning": "Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.",
+    "internal_metrics_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase14_internal_metrics_by_split.csv",
+    "metric_drift_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase14_metric_drift_from_train.csv",
+    "distribution_drift_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase14_distribution_drift_from_train.csv",
+    "stability_decision_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase14_stability_decision.csv"
+}

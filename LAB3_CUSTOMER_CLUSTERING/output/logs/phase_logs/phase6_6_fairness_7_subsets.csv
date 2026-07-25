@@ -1,0 +1,4 @@
+subset_id,n_features_input,n_features_actual,feature_space_mode,include_categorical,features,n_clusters,fit_time_sec,memory_mb,silhouette_score,silhouette_rating,davies_bouldin_score,davies_bouldin_rating,calinski_harabasz_score,calinski_harabasz_rating,inertia,stability_ari_mean,stability_ari_std
+P1_pc1_only,1,1,pca_component_space,False,PC1,8,0.0378,0.0137,0.531253,tot (0.5<S<=0.75),0.524064,tot (0.5<=DB<1.0),11643.702199,rat_tot (CH/n>1.0),42.6309,0.959,0.0304
+P2_pc1_pc2,2,2,pca_component_space,False,"PC1, PC2",8,0.0464,0.0273,0.356154,trung_binh (0.25<S<=0.5),0.893283,tot (0.5<=DB<1.0),1829.170661,rat_tot (CH/n>1.0),336.053,0.8714,0.0898
+PALL_all_pcs,3,3,pca_component_space,False,"PC1, PC2, PC3",8,0.0466,0.041,0.309652,trung_binh (0.25<S<=0.5),1.047452,trung_binh (1.0<=DB<1.5),1088.601174,tot (0.5<CH/n<=1.0),607.8211,0.9546,0.0161

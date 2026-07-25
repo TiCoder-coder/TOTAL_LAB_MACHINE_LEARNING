@@ -1,0 +1,47 @@
+{
+  "k_range": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "fps": 1.1,
+  "duration_ms_per_frame": 909,
+  "total_duration_s": 9.999,
+  "gif_frame_shape": [
+    900,
+    1200,
+    3
+  ],
+  "grid_frame_shape": [
+    600,
+    1600,
+    3
+  ],
+  "gif_path": "output_fixed/k_evolution.gif",
+  "gif_size_bytes": 1178721,
+  "grid_path": "output_fixed/k_evolution_grid.png",
+  "grid_size_bytes": 6000665,
+  "inertias": [
+    334191328.0,
+    233000144.0,
+    156339664.0,
+    121024536.0,
+    104845008.0,
+    90723480.0,
+    78623144.0,
+    70464888.0,
+    64426112.0,
+    58870120.0,
+    54091240.0
+  ],
+  "generated_in_phase": 7,
+  "tested_at": "2026-07-10T10:57:28"
+}

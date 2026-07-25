@@ -1,0 +1,9 @@
+﻿section,summary
+Objective,Build a complete customer clustering pipeline that can segment customers into interpretable groups for marketing actions.
+Data preparation,"The dataset was split into train, validation, and test sets; external data was appended only to the final test set; feature engineering and preprocessing were fitted on training data to reduce leakage risk."
+Feature space,Customer behavior features were transformed into a processed feature matrix for K-Means clustering.
+K selection,"Phase 21 selected FINAL_K = 2 using clustering metrics, balance, elbow signal, and business interpretability."
+Final model,"K-Means was fit on train, validated on validation in Phase 18, and evaluated on augmented test in Phase 23."
+Stability,The final stability status is: Needs Review (Unstable / High drift signal).
+Business interpretation,"Each cluster was profiled into a persona with segment meaning, marketing strategy, preferred message, and suggested KPI."
+Final export,"Final model artifacts, tables, metadata, model card, and export package were generated in Phase 25."

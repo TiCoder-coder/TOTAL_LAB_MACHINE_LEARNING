@@ -1,0 +1,10 @@
+{
+  "phase_id": "phase_TEST_FIX",
+  "created_at": "2026-07-01T22:26:22.186504",
+  "hypothesis": "Test",
+  "configuration": {},
+  "data_setup": {},
+  "result": {},
+  "conclusion": "OK",
+  "insights": []
+}

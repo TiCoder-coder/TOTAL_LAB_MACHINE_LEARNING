@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CUSTOMER CLUSTERING — Final Summary Report</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 36px;
+            color: #1f2937;
+            background: #ffffff;
+        }
+
+        h1 {
+            color: #0f172a;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-top: 32px;
+            border-bottom: 1px solid #dbeafe;
+            padding-bottom: 6px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 24px 0;
+        }
+
+        .card {
+            padding: 16px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-title {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.report-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        table.report-table th {
+            background: #eff6ff;
+            color: #1e3a8a;
+            text-align: left;
+            padding: 8px;
+            border: 1px solid #dbeafe;
+        }
+
+        table.report-table td {
+            padding: 8px;
+            border: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        .note {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 18px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>CUSTOMER CLUSTERING — Final Summary Report</h1>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-title">Final model</div>
+            <div class="card-value">K-Means</div>
+        </div>
+        <div class="card">
+            <div class="card-title">FINAL_K</div>
+            <div class="card-value">2</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Clustered rows</div>
+            <div class="card-value">4,786</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Pipeline completion</div>
+            <div class="card-value">94.44%</div>
+        </div>
+    </div>
+
+    <div class="note">
+        This report summarizes the K-Means-only customer clustering pipeline from data preparation to final model decision, persona interpretation, marketing recommendations, and artifact export.
+    </div>
+
+    <h2>1. Executive summary</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>section</th>
+      <th>summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Objective</td>
+      <td>Build a complete customer clustering pipeline that can segment customers into interpretable groups for marketing actions.</td>
+    </tr>
+    <tr>
+      <td>Data preparation</td>
+      <td>The dataset was split into train, validation, and test sets; external data was appended only to the final test set; feature engineering and preprocessing were fitted on training data to reduce leakage risk.</td>
+    </tr>
+    <tr>
+      <td>Feature space</td>
+      <td>Customer behavior features were transformed into a processed feature matrix for K-Means clustering.</td>
+    </tr>
+    <tr>
+      <td>K selection</td>
+      <td>Phase 21 selected FINAL_K = 2 using clustering metrics, balance, elbow signal, and business interpretability.</td>
+    </tr>
+    <tr>
+      <td>Final model</td>
+      <td>K-Means was fit on train, validated on validation in Phase 18, and evaluated on augmented test in Phase 23.</td>
+    </tr>
+    <tr>
+      <td>Stability</td>
+      <td>The final stability status is: Needs Review (Unstable / High drift signal).</td>
+    </tr>
+    <tr>
+      <td>Business interpretation</td>
+      <td>Each cluster was profiled into a persona with segment meaning, marketing strategy, preferred message, and suggested KPI.</td>
+    </tr>
+    <tr>
+      <td>Final export</td>
+      <td>Final model artifacts, tables, metadata, model card, and export package were generated in Phase 25.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>2. Final model overview</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>item</th>
+      <th>value</th>
+      <th>interpretation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Project name</td>
+      <td>CUSTOMER CLUSTERING</td>
+      <td>Final customer segmentation pipeline.</td>
+    </tr>
+    <tr>
+      <td>Selected final model</td>
+      <td>K-Means</td>
+      <td>Operational clustering model selected in Phase 24.</td>
+    </tr>
+    <tr>
+      <td>Decision mode</td>
+      <td>K-Means only</td>
+      <td>The final report no longer compares against another clustering model.</td>
+    </tr>
+    <tr>
+      <td>FINAL_K</td>
+      <td>2</td>
+      <td>Final number of customer segments.</td>
+    </tr>
+    <tr>
+      <td>Total clustered rows</td>
+      <td>4786</td>
+      <td>Train + validation + test customers with assigned clusters.</td>
+    </tr>
+    <tr>
+      <td>Validation silhouette</td>
+      <td>0.368785</td>
+      <td>Validation check from Phase 18 after fitting K-Means on train.</td>
+    </tr>
+    <tr>
+      <td>Test silhouette</td>
+      <td>0.27666</td>
+      <td>Final augmented test-only metric from Phase 23.</td>
+    </tr>
+    <tr>
+      <td>Test Dunn index</td>
+      <td>0.00401</td>
+      <td>Higher means stronger separation relative to within-cluster diameter on augmented test.</td>
+    </tr>
+    <tr>
+      <td>Stability status</td>
+      <td>Needs Review</td>
+      <td>Overall model stability decision from Phase 20.</td>
+    </tr>
+    <tr>
+      <td>Stability level</td>
+      <td>Unstable / High drift signal</td>
+      <td>Overall drift signal from Phase 20.</td>
+    </tr>
+    <tr>
+      <td>K-Means decision score</td>
+      <td>0.970742</td>
+      <td>Weighted final decision score for the selected K-Means model.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>3. Validation and augmented test metrics</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>rows</th>
+      <th>metric_source</th>
+      <th>silhouette_score</th>
+      <th>davies_bouldin_score</th>
+      <th>calinski_harabasz_score</th>
+      <th>dunn_index</th>
+      <th>inertia_wcss</th>
+      <th>wcss_per_sample</th>
+      <th>mean_centroid_distance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>validation</td>
+      <td>224</td>
+      <td>Phase 18</td>
+      <td>0.368785</td>
+      <td>1.084454</td>
+      <td>158.126135</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.937493</td>
+    </tr>
+    <tr>
+      <td>augmented_test</td>
+      <td>4562</td>
+      <td>Phase 23</td>
+      <td>0.276660</td>
+      <td>1.437962</td>
+      <td>1519.928397</td>
+      <td>0.00401</td>
+      <td>5563.701632</td>
+      <td>1.219575</td>
+      <td>1.051176</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>4. Final decision</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>decision_item</th>
+      <th>value</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Selected final model</td>
+      <td>K-Means</td>
+      <td>The project now uses K-Means as the only operational clustering model.</td>
+    </tr>
+    <tr>
+      <td>External model comparison</td>
+      <td>Not used</td>
+      <td>External clustering model evaluation was removed per project scope.</td>
+    </tr>
+    <tr>
+      <td>FINAL_K</td>
+      <td>2</td>
+      <td>Carried from the K search and final K selection phases.</td>
+    </tr>
+    <tr>
+      <td>Test silhouette</td>
+      <td>0.27666</td>
+      <td>Primary holdout metric from the final K-Means model.</td>
+    </tr>
+    <tr>
+      <td>Test Davies-Bouldin</td>
+      <td>1.437962</td>
+      <td>Lower is better; evaluated on the final augmented test set.</td>
+    </tr>
+    <tr>
+      <td>Decision score</td>
+      <td>0.970742</td>
+      <td>K-Means-only readiness score from metric availability, test signal, balance, and interpretability.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>5. Cluster personas</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>cluster</th>
+      <th>Cluster_Label</th>
+      <th>persona_name</th>
+      <th>priority_level</th>
+      <th>customers</th>
+      <th>percent_of_full</th>
+      <th>income_mean</th>
+      <th>total_spent_mean</th>
+      <th>recency_mean</th>
+      <th>business_meaning</th>
+      <th>recommended_strategy</th>
+      <th>preferred_message</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Cluster 0</td>
+      <td>High-Value Recent Buyers</td>
+      <td>Very High</td>
+      <td>2334</td>
+      <td>35.4819</td>
+      <td>17276.4176</td>
+      <td>893.6881</td>
+      <td>2.0953</td>
+      <td>Nhóm khách hàng chi tiêu cao và tương tác gần đây, có giá trị ưu tiên cho giữ chân và upsell.</td>
+      <td>VIP retention, premium bundles, personalized cross-sell.</td>
+      <td>Exclusive reward, premium value, early access.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cluster 1</td>
+      <td>Digital-Oriented Buyers</td>
+      <td>High</td>
+      <td>4244</td>
+      <td>64.5181</td>
+      <td>9180.7164</td>
+      <td>401.6357</td>
+      <td>4.4440</td>
+      <td>Nhóm có xu hướng mua qua kênh web, phù hợp với chiến dịch digital và remarketing.</td>
+      <td>Email, website personalization, retargeting, online coupons.</td>
+      <td>Convenience, quick purchase, online-only offer.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>6. Marketing recommendations</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>cluster</th>
+      <th>Cluster_Label</th>
+      <th>persona_name</th>
+      <th>priority_level</th>
+      <th>recommended_strategy</th>
+      <th>preferred_message</th>
+      <th>main_kpi</th>
+      <th>activation_channel</th>
+      <th>business_meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Cluster 0</td>
+      <td>High-Value Recent Buyers</td>
+      <td>Very High</td>
+      <td>VIP retention, premium bundles, personalized cross-sell.</td>
+      <td>Exclusive reward, premium value, early access.</td>
+      <td>Repeat purchase rate / revenue per customer</td>
+      <td>Personalized email + web retargeting + loyalty program</td>
+      <td>Nhóm khách hàng chi tiêu cao và tương tác gần đây, có giá trị ưu tiên cho giữ chân và upsell.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cluster 1</td>
+      <td>Digital-Oriented Buyers</td>
+      <td>High</td>
+      <td>Email, website personalization, retargeting, online coupons.</td>
+      <td>Convenience, quick purchase, online-only offer.</td>
+      <td>Repeat purchase rate / revenue per customer</td>
+      <td>Personalized email + web retargeting + loyalty program</td>
+      <td>Nhóm có xu hướng mua qua kênh web, phù hợp với chiến dịch digital và remarketing.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>7. Stability decision</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rule</th>
+      <th>value</th>
+      <th>threshold</th>
+      <th>status</th>
+      <th>severity</th>
+      <th>recommended_action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All hold-out splits should keep all selected clusters</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>Pass</td>
+      <td>Low</td>
+      <td>No action needed.</td>
+    </tr>
+    <tr>
+      <td>Maximum cluster percentage drift from train should be controlled</td>
+      <td>30.0095</td>
+      <td>Low &lt;= 5%, Medium &lt;= 10%, High &gt; 10%</td>
+      <td>Review</td>
+      <td>High</td>
+      <td>Review before deployment.</td>
+    </tr>
+    <tr>
+      <td>Hold-out silhouette should not drop heavily from train</td>
+      <td>0.133203</td>
+      <td>Warning &gt; 0.05, Review &gt; 0.10</td>
+      <td>Review</td>
+      <td>High</td>
+      <td>Review before deployment.</td>
+    </tr>
+    <tr>
+      <td>Hold-out Davies-Bouldin should not increase heavily from train</td>
+      <td>0.464742</td>
+      <td>Warning &gt; 0.30, Review &gt; 0.60</td>
+      <td>Warning</td>
+      <td>Medium</td>
+      <td>Monitor and explain in limitations.</td>
+    </tr>
+    <tr>
+      <td>Hold-out centroid distance should not increase heavily from train</td>
+      <td>15.9109</td>
+      <td>Warning &gt; 10%, Review &gt; 20%</td>
+      <td>Warning</td>
+      <td>Medium</td>
+      <td>Monitor and explain in limitations.</td>
+    </tr>
+    <tr>
+      <td>Overall stability decision</td>
+      <td>Needs Review</td>
+      <td>Unstable / High drift signal</td>
+      <td>Needs Review</td>
+      <td>Summary</td>
+      <td>Review feature scaling, selected K, and cluster interpretability before using segments operationally.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>8. Limitations</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>limitation</th>
+      <th>explanation</th>
+      <th>recommended_action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Unsupervised labels</td>
+      <td>Cluster labels are not ground-truth classes; they require business interpretation and monitoring.</td>
+      <td>Use personas and KPIs to validate whether each segment is useful in campaigns.</td>
+    </tr>
+    <tr>
+      <td>K-Means geometry</td>
+      <td>K-Means assumes centroid-based cluster structure and can be sensitive to scaling and feature selection.</td>
+      <td>Keep preprocessing fixed and review feature importance/profile changes when updating the model.</td>
+    </tr>
+    <tr>
+      <td>Validation scope</td>
+      <td>Validation and test stability are internal checks, not proof of future production stability.</td>
+      <td>Monitor cluster distribution drift when new customer data arrives.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>9. Next steps</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>step</th>
+      <th>action</th>
+      <th>owner</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Use the Phase 25 final package for reporting or deployment experiments.</td>
+      <td>Data / ML team</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Present cluster personas and marketing recommendations to business stakeholders.</td>
+      <td>Marketing / Business team</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Track campaign KPIs by cluster such as conversion rate, repeat purchase rate, and revenue per customer.</td>
+      <td>Marketing analytics team</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Monitor cluster distribution drift when new data is scored.</td>
+      <td>Data / ML team</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Retrain and re-profile clusters when customer behavior changes meaningfully.</td>
+      <td>Data / ML team</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>10. Key exported outputs</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>output_name</th>
+      <th>path</th>
+      <th>purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Final model package</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_package.joblib</td>
+      <td>Main reusable package with model, metadata, and tables.</td>
+    </tr>
+    <tr>
+      <td>Lightweight K-Means model</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_kmeans_model.joblib</td>
+      <td>Compact model-only artifact.</td>
+    </tr>
+    <tr>
+      <td>Cluster profile</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase15_cluster_profile.csv</td>
+      <td>Main cluster interpretation table.</td>
+    </tr>
+    <tr>
+      <td>Persona table</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase15_persona.csv</td>
+      <td>Business persona naming and segment meaning.</td>
+    </tr>
+    <tr>
+      <td>Marketing recommendations</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase15_marketing_recommendations.csv</td>
+      <td>Action plan for each cluster.</td>
+    </tr>
+    <tr>
+      <td>K-Means test-only summary</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase25_kmeans_test_summary.csv</td>
+      <td>Final augmented test set evaluation metrics for K-Means.</td>
+    </tr>
+    <tr>
+      <td>Final model decision</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase17_kmeans_final_decision.csv</td>
+      <td>Final explanation of why K-Means is selected.</td>
+    </tr>
+    <tr>
+      <td>File manifest</td>
+      <td>/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/phase18_file_manifest.csv</td>
+      <td>List of all exported files with size and checksum.</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>11. Pipeline completion</h2>
+    <table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>phase</th>
+      <th>phase_name</th>
+      <th>complete_variable</th>
+      <th>is_complete</th>
+      <th>warning</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Phase 1</td>
+      <td>Import Library and Project Setup</td>
+      <td>PHASE_1_COMPLETE</td>
+      <td>False</td>
+      <td>None</td>
+      <td>Missing</td>
+    </tr>
+    <tr>
+      <td>Phase 2</td>
+      <td>Data Collection and Split</td>
+      <td>PHASE_2_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 3</td>
+      <td>Data Loader and Schema Check</td>
+      <td>PHASE_3_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 4</td>
+      <td>Exploratory Data Analysis</td>
+      <td>PHASE_4_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 5</td>
+      <td>Preprocessing Data and Feature Engineering</td>
+      <td>PHASE_5_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 6</td>
+      <td>Define Clustering Features</td>
+      <td>PHASE_6_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 7</td>
+      <td>Preprocessing Pipeline</td>
+      <td>PHASE_7_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 8</td>
+      <td>Model-Space Improvement</td>
+      <td>PHASE_8_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 9</td>
+      <td>K-Means K Search</td>
+      <td>PHASE_9_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 10</td>
+      <td>Select Final K</td>
+      <td>PHASE_10_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 11</td>
+      <td>K-Evolution Visualization</td>
+      <td>PHASE_11_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 12</td>
+      <td>Final K-Means Model</td>
+      <td>PHASE_12_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 13</td>
+      <td>PyTorch K-Means Tracking</td>
+      <td>PHASE_13_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 14</td>
+      <td>Stability Check</td>
+      <td>PHASE_14_COMPLETE</td>
+      <td>True</td>
+      <td>Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 15</td>
+      <td>Cluster Profiling</td>
+      <td>PHASE_15_COMPLETE</td>
+      <td>True</td>
+      <td>Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 16</td>
+      <td>K-Means Final Decision</td>
+      <td>PHASE_16_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 17</td>
+      <td>Export Final Artifacts</td>
+      <td>PHASE_17_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>Phase 18</td>
+      <td>Final Summary Report</td>
+      <td>PHASE_18_COMPLETE</td>
+      <td>True</td>
+      <td>None</td>
+      <td>Complete</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

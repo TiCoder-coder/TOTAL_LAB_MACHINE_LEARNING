@@ -1,0 +1,12 @@
+﻿check,value,critical
+Phase 24 completed before Phase 25,True,True
+Final K-Means model exists,True,True
+customer_clustering_final_model exists,True,True
+Final package exported,True,True
+Lightweight model exported,True,True
+Metadata exported,True,True
+Model card exported,True,True
+File manifest exported,True,True
+Export zip created,True,True
+All manifest files exist,True,True
+No exported file has zero size,True,True

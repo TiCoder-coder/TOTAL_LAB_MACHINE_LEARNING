@@ -1,0 +1,7 @@
+metric,status,reason
+Adjusted Rand Index,not_applicable_without_ground_truth_labels,Customer clustering is unsupervised; augmented test set does not provide true segment labels. This metric should only be computed if a trusted external segment/label exists.
+Normalized Mutual Information,not_applicable_without_ground_truth_labels,Customer clustering is unsupervised; augmented test set does not provide true segment labels. This metric should only be computed if a trusted external segment/label exists.
+Purity,not_applicable_without_ground_truth_labels,Customer clustering is unsupervised; augmented test set does not provide true segment labels. This metric should only be computed if a trusted external segment/label exists.
+Homogeneity,not_applicable_without_ground_truth_labels,Customer clustering is unsupervised; augmented test set does not provide true segment labels. This metric should only be computed if a trusted external segment/label exists.
+Completeness,not_applicable_without_ground_truth_labels,Customer clustering is unsupervised; augmented test set does not provide true segment labels. This metric should only be computed if a trusted external segment/label exists.
+V-measure,not_applicable_without_ground_truth_labels,Customer clustering is unsupervised; augmented test set does not provide true segment labels. This metric should only be computed if a trusted external segment/label exists.

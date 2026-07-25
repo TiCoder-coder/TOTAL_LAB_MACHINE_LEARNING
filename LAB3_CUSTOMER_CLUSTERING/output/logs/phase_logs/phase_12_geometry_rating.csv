@@ -1,0 +1,5 @@
+split,n_samples,silhouette_score,silhouette_rating,davies_bouldin_score,davies_bouldin_rating,calinski_harabasz_score,calinski_harabasz_rating
+train,1792,0.270512,trung_binh (0.25<S<=0.5),1.448851,trung_binh (1.0<=DB<1.5),758.34629,trung_binh (0.2<CH/n<=0.5)
+validation,224,0.245881,kem (0<S<=0.25),1.542416,kem (1.5<=DB<2.0),84.797434,trung_binh (0.2<CH/n<=0.5)
+test,224,0.260191,trung_binh (0.25<S<=0.5),1.484466,trung_binh (1.0<=DB<1.5),92.015242,trung_binh (0.2<CH/n<=0.5)
+full,2240,0.129507,kem (0<S<=0.25),1.7873,kem (1.5<=DB<2.0),217.325519,rat_te (CH/n<=0.1)

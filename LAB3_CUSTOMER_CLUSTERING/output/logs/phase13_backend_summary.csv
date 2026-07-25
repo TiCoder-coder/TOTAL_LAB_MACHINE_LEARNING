@@ -1,0 +1,10 @@
+item,value
+Backend used,PyTorch CPU
+PyTorch available,True
+Purpose,"Educational convergence tracking, not replacing the final scikit-learn model"
+FINAL_K,2
+Max iterations,80
+Actual iterations,8
+Converged,True
+Tolerance,1e-05
+Random seed,42

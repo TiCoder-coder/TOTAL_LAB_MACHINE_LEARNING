@@ -1,0 +1,7 @@
+﻿rule,value,threshold,status,severity,recommended_action
+All hold-out splits should keep all selected clusters,0.0,0,Pass,Low,No action needed.
+Maximum cluster percentage drift from train should be controlled,30.0095,"Low <= 5%, Medium <= 10%, High > 10%",Review,High,Review before deployment.
+Hold-out silhouette should not drop heavily from train,0.133203,"Warning > 0.05, Review > 0.10",Review,High,Review before deployment.
+Hold-out Davies-Bouldin should not increase heavily from train,0.464742,"Warning > 0.30, Review > 0.60",Warning,Medium,Monitor and explain in limitations.
+Hold-out centroid distance should not increase heavily from train,15.9109,"Warning > 10%, Review > 20%",Warning,Medium,Monitor and explain in limitations.
+Overall stability decision,Needs Review,Unstable / High drift signal,Needs Review,Summary,"Review feature scaling, selected K, and cluster interpretability before using segments operationally."

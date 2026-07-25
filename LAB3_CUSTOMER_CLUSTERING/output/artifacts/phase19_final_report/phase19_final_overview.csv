@@ -1,0 +1,12 @@
+﻿item,value,interpretation
+Project name,CUSTOMER CLUSTERING,Final customer segmentation pipeline.
+Selected final model,K-Means,Operational clustering model selected in Phase 24.
+Decision mode,K-Means only,The final report no longer compares against another clustering model.
+FINAL_K,2,Final number of customer segments.
+Total clustered rows,4786,Train + validation + test customers with assigned clusters.
+Validation silhouette,0.368785,Validation check from Phase 18 after fitting K-Means on train.
+Test silhouette,0.27666,Final augmented test-only metric from Phase 23.
+Test Dunn index,0.00401,Higher means stronger separation relative to within-cluster diameter on augmented test.
+Stability status,Needs Review,Overall model stability decision from Phase 20.
+Stability level,Unstable / High drift signal,Overall drift signal from Phase 20.
+K-Means decision score,0.970742,Weighted final decision score for the selected K-Means model.

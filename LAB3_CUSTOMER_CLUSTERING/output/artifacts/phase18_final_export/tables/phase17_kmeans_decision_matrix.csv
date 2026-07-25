@@ -1,0 +1,8 @@
+﻿criterion,weight,score,weighted_score,reason
+Native prediction support,0.2,1.0,0.2,"K-Means supports stable predict on validation, test, full, and future samples."
+Selected FINAL_K consistency,0.15,1.0,0.15,Final model centroid count equals FINAL_K=2.
+Validation and test metric availability,0.15,1.0,0.15,Validation metrics come from Phase 18 and test-only metrics come from Phase 23.
+Test silhouette signal,0.2,1.0,0.2,Test silhouette=0.2767; higher means better separated clusters.
+Test Davies-Bouldin signal,0.1,1.0,0.1,Test Davies-Bouldin=1.4380; lower means tighter and better separated clusters.
+Cluster balance,0.1,0.7074183976261128,0.07074183976261128,Test balance ratio=0.3537; higher means less extreme cluster imbalance.
+Business interpretability,0.1,1.0,0.1,Phase 21 produced personas and marketing recommendations for every final cluster.

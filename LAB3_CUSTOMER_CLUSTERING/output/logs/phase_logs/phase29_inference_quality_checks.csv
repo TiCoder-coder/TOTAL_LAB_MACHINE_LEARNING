@@ -1,0 +1,11 @@
+﻿check,value,critical
+Phase 26 completed before Phase 27,True,True
+Feature engineer is fitted,True,True
+Phase 8 preprocessor is fitted,True,True
+PCA transform available when selected by Phase 8,True,True
+Final K-Means model is fitted,True,True
+Demo inference row count preserved,True,True
+Demo inference produced valid clusters,True,True
+Demo model matrix matches processed feature count,True,True
+Persona lookup attached,True,False
+"Phase 27 does not refit feature engineer, preprocessor, PCA, or K-Means",True,True

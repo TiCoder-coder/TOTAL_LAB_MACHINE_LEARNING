@@ -1,0 +1,11 @@
+check,value,critical
+Phase 18 completed before Phase 19,True,True
+Executive summary is available,True,True
+Cluster conclusion has one row per FINAL_K cluster,True,True
+Marketing action plan has one row per FINAL_K cluster,True,True
+Final report text is not empty,True,True
+Final model decision is available,True,True
+Persona table is available,True,True
+Recommendation table is available,True,True
+Stability decision is available,False,False
+Artifact manifest is available,True,False

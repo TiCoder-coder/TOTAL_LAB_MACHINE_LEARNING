@@ -1,0 +1,19 @@
+{
+    "phase": "Phase 24 - K-Means Final Decision",
+    "created_at": "2026-07-10T02:41:21.712182",
+    "selected_final_model_name": "K-Means",
+    "decision_mode": "K-Means only finalization",
+    "final_k": 2,
+    "kmeans_decision_score": 0.9707418397626112,
+    "validation_silhouette_score": 0.3687845964820498,
+    "test_silhouette_score": 0.2766603888246397,
+    "test_davies_bouldin_score": 1.4379618098277054,
+    "test_calinski_harabasz_score": 1519.9283966186647,
+    "test_dunn_index": 0.004010314482214139,
+    "test_inertia_wcss": 5563.701631705408,
+    "phase14_stability_status": "Needs Review",
+    "phase17_warning": null,
+    "artifact_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase17_kmeans_final_decision_package.joblib",
+    "model_summary_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase17_kmeans_final_model_summary.csv",
+    "final_decision_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase17_kmeans_final_decision.csv"
+}

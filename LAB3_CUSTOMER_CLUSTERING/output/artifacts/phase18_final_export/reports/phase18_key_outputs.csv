@@ -1,0 +1,9 @@
+﻿output_name,path,purpose
+Final model package,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_package.joblib,"Main reusable package with model, metadata, and tables."
+Lightweight K-Means model,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_kmeans_model.joblib,Compact model-only artifact.
+Cluster profile,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase15_cluster_profile.csv,Main cluster interpretation table.
+Persona table,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase15_persona.csv,Business persona naming and segment meaning.
+Marketing recommendations,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase15_marketing_recommendations.csv,Action plan for each cluster.
+K-Means test-only summary,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase25_kmeans_test_summary.csv,Final augmented test set evaluation metrics for K-Means.
+Final model decision,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/tables/phase17_kmeans_final_decision.csv,Final explanation of why K-Means is selected.
+File manifest,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/phase18_file_manifest.csv,List of all exported files with size and checksum.

@@ -1,0 +1,100 @@
+@startuml
+title Sơ đồ hoạt động Enhanced Feature Engineering Pipeline v2 (TF-IDF + Selection)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultTextAlignment center
+
+skinparam activity {
+  BackgroundColor #EAF4FF
+  BorderColor #2F80ED
+  FontColor #102A43
+  StartColor #16A085
+  EndColor #111111
+  DiamondBackgroundColor #FFF4CC
+  DiamondBorderColor #D68910
+  HorizontalAlignment center
+}
+
+start
+
+:Input: train_df, val_df, test_df;
+
+partition "Module 1: TF-IDF Text Feature Extraction" #EAF4FF {
+  :Word TF-IDF Vectorizer\nanalyzer='word', ngram_range=(1,2),\nmin_df=2, max_df=0.95,\nmax_features=6000,\nsublinear_tf=True, norm='l2';
+
+  :Char TF-IDF Vectorizer\nanalyzer='char_wb', ngram_range=(3,5),\nmin_df=2, max_df=0.95,\nmax_features=3000,\nsublinear_tf=True, norm='l2';
+
+  :Fit word/char TF-IDF\nCHI tren train_df.model_text\n(ngan data leakage);
+
+  :Transform 3 split;
+
+  :Ghép sparse X_train_text_tfidf\n(word + char n-grams);
+}
+
+partition "Module 2: Numeric + Keyword Features (Sparse)" #EFFFFB {
+  :Keyword patterns (10)\nkw_free, kw_win, kw_prize, kw_claim,\nkw_urgent, kw_cash, kw_offer,\nkw_call, kw_click, kw_account;
+
+  :Build keyword matrix\nbinary 0/1 sparse\nshape: (n, 10);
+
+  :Numeric features (6)\nhas_url, has_number,\ndigit_count, special_char_count,\nexclamation_count, uppercase_ratio;
+
+  :Build numeric matrix\nlog1p + MaxAbsScaler sparse\nshape: (n, 6);
+}
+
+partition "Module 3: Feature Selection Pipeline" #FFF7E6 {
+  :hstack sparse\nX = [text + keyword + numeric]\nshape: (n, ~9000) sparse;
+
+  :Layer 1: VarianceThreshold\nthreshold=0.01*0.99\nloai near-constant features\ncost < 1 giay;
+
+  :Layer 2: SelectKBest(chi2, k=3000)\nunivariate test\nchon top 3000 theo chi2 score;
+
+  :Layer 3: Quick ComplementNB\nalpha=1.0 sanity check\nval accuracy + val F1;
+
+  :Gan X_train, X_val, X_test\n= version chi2-selected\nshape: (n, 3000);
+}
+
+partition "SHAP Feature Refinement (cells 50-56)" #F3EFFF {
+  :SHAP KernelExplainer\ntren chi2-selected features\n(nhanh hon 3x so voi full);
+
+  :TOP_K sweep\n[3000, 3500, 4000]\n+ NB importance fill;
+
+  :Output: feature mask\nX_train_selected (top SHAP);
+}
+
+partition "Optuna Hyper-parameter Tuning (cells 58-62)" #F0FFF4 {
+  :Search space MO RONG\nalpha, threshold,\nmax_features (word/char TF-IDF),\nuse_keyword, use_numeric,\nuse_length_cap;
+
+  :N_TRIALS = 15 trials\nTPE sampler;
+
+  :Best params\nbest_optuna_params + best_alpha + best_threshold;
+}
+
+partition "Final Training + Evaluation (cells 65-76)" #E5F5FF {
+  :Post-Optuna TOP_K Alignment;
+
+  :Final model\n= ComplementNaiveBayes(best_alpha);
+
+  :Train tren X_train_selected;
+
+  :Validation threshold selection;
+
+  :Test evaluation\naccuracy, F1, F2, PR-AUC, ROC-AUC\n+ Linear SVM comparison;
+}
+
+partition "Module 4: Production sklearn Pipeline (cells 86-90)" #FFE5E5 {
+  :Pipeline([\n  FeatureUnion([Word_TFIDF, Char_TFIDF, Keywords, Numeric]),\n  VarianceThreshold, SelectKBest, ComplementNB\n]);
+
+  :Custom KeywordExtractor + NumericExtractor;
+
+  :joblib.dump\n-> spam_classification_pipeline.joblib;
+
+  :Load + predict tren raw email text\ninference demo;
+}
+
+:Output: final metrics + serializable .joblib model;
+
+stop
+
+@enduml

@@ -1,0 +1,9 @@
+split,cluster,Cluster_Label,customers,percent,is_missing_in_split,train_percent,train_customers,percent_drift_from_train,abs_percent_drift_from_train,customer_count_drift_from_train,distribution_drift_level
+full,0,Cluster 0,5626,85.5275,False,56.1384,1006,29.3891,29.3891,4620,High
+full,1,Cluster 1,952,14.4725,False,43.8616,786,-29.3891,29.3891,166,High
+test,0,Cluster 0,1192,26.1289,False,56.1384,1006,-30.0095,30.0095,186,High
+test,1,Cluster 1,3370,73.8711,False,43.8616,786,30.0095,30.0095,2584,High
+train,0,Cluster 0,1006,56.1384,False,56.1384,1006,0.0,0.0,0,Low
+train,1,Cluster 1,786,43.8616,False,43.8616,786,0.0,0.0,0,Low
+validation,0,Cluster 0,136,60.7143,False,56.1384,1006,4.5759,4.5759,-870,Low
+validation,1,Cluster 1,88,39.2857,False,43.8616,786,-4.5759,4.5759,-698,Low

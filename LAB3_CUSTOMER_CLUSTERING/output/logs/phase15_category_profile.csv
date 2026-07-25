@@ -1,0 +1,37 @@
+cluster,Cluster_Label,category_feature,category_value,customers,percent_within_cluster
+0,Cluster 0,Education_Group,Undergraduate,1443,61.8252
+0,Cluster 0,Education_Group,Postgraduate,835,35.7755
+0,Cluster 0,Education_Group,Basic,56,2.3993
+0,Cluster 0,Marital_Group,Partner,1467,62.8535
+0,Cluster 0,Marital_Group,Single,495,21.2082
+0,Cluster 0,Marital_Group,Previously_Married,372,15.9383
+0,Cluster 0,Education,Graduation,1252,53.6418
+0,Cluster 0,Education,PhD,434,18.5947
+0,Cluster 0,Education,Master,401,17.1808
+0,Cluster 0,Education,2n Cycle,191,8.1834
+0,Cluster 0,Education,Basic,56,2.3993
+0,Cluster 0,Marital_Status,Married,927,39.7172
+0,Cluster 0,Marital_Status,Together,540,23.1362
+0,Cluster 0,Marital_Status,Single,468,20.0514
+0,Cluster 0,Marital_Status,Divorced,271,11.611
+0,Cluster 0,Marital_Status,Widow,101,4.3273
+0,Cluster 0,Marital_Status,Alone,23,0.9854
+0,Cluster 0,Marital_Status,Absurd,2,0.0857
+0,Cluster 0,Marital_Status,YOLO,2,0.0857
+1,Cluster 1,Education_Group,Undergraduate,2684,63.2422
+1,Cluster 1,Education_Group,Basic,844,19.8869
+1,Cluster 1,Education_Group,Postgraduate,716,16.8709
+1,Cluster 1,Marital_Group,Partner,2663,62.7474
+1,Cluster 1,Marital_Group,Single,1000,23.5627
+1,Cluster 1,Marital_Group,Previously_Married,581,13.6899
+1,Cluster 1,Education,Graduation,2124,50.0471
+1,Cluster 1,Education,Basic,844,19.8869
+1,Cluster 1,Education,2n Cycle,560,13.1951
+1,Cluster 1,Education,Master,417,9.8256
+1,Cluster 1,Education,PhD,299,7.0452
+1,Cluster 1,Marital_Status,Married,1748,41.1876
+1,Cluster 1,Marital_Status,Single,952,22.4317
+1,Cluster 1,Marital_Status,Together,915,21.5598
+1,Cluster 1,Marital_Status,Divorced,450,10.6032
+1,Cluster 1,Marital_Status,Widow,131,3.0867
+1,Cluster 1,Marital_Status,Alone,48,1.131

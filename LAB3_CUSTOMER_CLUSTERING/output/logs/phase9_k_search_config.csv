@@ -1,0 +1,10 @@
+config_item,value
+K search range,2 to 12
+Training matrix rows,1792
+Training matrix columns,3
+K-Means n_init,50
+K-Means max_iter,500
+K-Means algorithm,lloyd
+Random seed,42
+Fit scope,Train only
+Validation/Test usage,Not used for K fitting in Phase 12

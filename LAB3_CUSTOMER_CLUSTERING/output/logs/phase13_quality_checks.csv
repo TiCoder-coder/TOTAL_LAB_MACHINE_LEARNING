@@ -1,0 +1,12 @@
+check,value,critical
+Phase 18 completed before Phase 19,True,True
+Tracking backend is available,True,True
+PyTorch is available,True,False
+Tracking log is available,True,True
+Final tracked labels match train rows,True,True
+Final tracked centroids match FINAL_K,True,True
+Final tracked centroids match processed features,True,True
+Model comparison table has sklearn and tracking rows,True,True
+Label alignment table is available,True,True
+Final tracked solution has no missing labels,True,True
+Phase 19 does not replace final scikit-learn model,True,True

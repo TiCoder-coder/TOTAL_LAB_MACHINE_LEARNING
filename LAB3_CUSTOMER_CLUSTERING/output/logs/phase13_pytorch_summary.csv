@@ -1,0 +1,20 @@
+item,value
+Purpose,PyTorch K-Means convergence tracking
+Main model,Phase 12 sklearn KMeans
+Tracking model,PyTorch manual Lloyd iterations
+FINAL_K,2
+Training rows,"1,792"
+Processed features,34
+Max iterations,50
+Actual iterations,9
+Initial inertia,39163.5273
+Final inertia,37875.9297
+Total inertia drop,1287.5977
+Total inertia drop percent,3.2877
+Final centroid shift,0.0
+Final label change percent,0.0
+Fit time seconds,0.0136
+ARI vs Phase 12 sklearn labels,0.9933
+NMI vs Phase 12 sklearn labels,0.9833
+Mean centroid distance to Phase 12,0.0149
+Max centroid distance to Phase 12,0.0182

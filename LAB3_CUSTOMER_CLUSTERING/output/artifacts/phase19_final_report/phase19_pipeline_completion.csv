@@ -1,0 +1,19 @@
+﻿phase,phase_name,complete_variable,is_complete,warning,status
+Phase 1,Import Library and Project Setup,PHASE_1_COMPLETE,False,,Missing
+Phase 2,Data Collection and Split,PHASE_2_COMPLETE,True,,Complete
+Phase 3,Data Loader and Schema Check,PHASE_3_COMPLETE,True,,Complete
+Phase 4,Exploratory Data Analysis,PHASE_4_COMPLETE,True,,Complete
+Phase 5,Preprocessing Data and Feature Engineering,PHASE_5_COMPLETE,True,,Complete
+Phase 6,Define Clustering Features,PHASE_6_COMPLETE,True,,Complete
+Phase 7,Preprocessing Pipeline,PHASE_7_COMPLETE,True,,Complete
+Phase 8,Model-Space Improvement,PHASE_8_COMPLETE,True,,Complete
+Phase 9,K-Means K Search,PHASE_9_COMPLETE,True,,Complete
+Phase 10,Select Final K,PHASE_10_COMPLETE,True,,Complete
+Phase 11,K-Evolution Visualization,PHASE_11_COMPLETE,True,,Complete
+Phase 12,Final K-Means Model,PHASE_12_COMPLETE,True,,Complete
+Phase 13,PyTorch K-Means Tracking,PHASE_13_COMPLETE,True,,Complete
+Phase 14,Stability Check,PHASE_14_COMPLETE,True,Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.,Complete
+Phase 15,Cluster Profiling,PHASE_15_COMPLETE,True,Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.,Complete
+Phase 16,K-Means Final Decision,PHASE_16_COMPLETE,True,,Complete
+Phase 17,Export Final Artifacts,PHASE_17_COMPLETE,True,,Complete
+Phase 18,Final Summary Report,PHASE_18_COMPLETE,True,,Complete

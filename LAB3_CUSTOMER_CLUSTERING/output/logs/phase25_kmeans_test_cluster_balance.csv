@@ -1,0 +1,2 @@
+model_name,evaluation_split,FINAL_K,n_samples,observed_clusters,missing_cluster_count,min_cluster_size,max_cluster_size,smallest_cluster_percent,largest_cluster_percent,balance_ratio,cluster_size_cv
+K-Means,augmented_test,2,4562,2,0,1192,3370,26.1289,73.8711,0.3537091988130564,0.4774221832529592

@@ -1,0 +1,10 @@
+﻿item,value
+Random seed,42
+Data path,/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/data/marketing_campaign.xls
+Final K,2
+Final model,K-Means
+Decision mode,K-Means only
+Preprocessor included,True
+Feature engineer metadata included,True
+Processed feature names included,True
+Export created at,2026-07-10T02:41:21.976338

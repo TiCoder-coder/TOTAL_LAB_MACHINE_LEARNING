@@ -1,0 +1,2624 @@
+{
+  "generated_at": "2026-07-10T02:41:22.980427",
+  "total_phases": 42,
+  "phases": [
+    {
+      "phase_id": "phase_01",
+      "hypothesis": "Môi trường chạy notebook phải reproducible 100%. Tất cả thư mục output, logging, artifact phải được tạo sẵn trước khi vào Phase 2 để tránh lỗi IO. Hệ thống CSS/HTML dùng để hiển thị card/box sẽ chuẩn hoá giao diện cho tất cả phase sau.",
+      "conclusion": "Môi trường đã sẵn sàng ở mức production-level. Toàn bộ đường dẫn output, log, artifact đã tạo tự động. Random seed đã được set cho cả numpy (và torch nếu có) để đảm bảo reproducibility.",
+      "result": {
+        "torch_available": true,
+        "matplotlib_cache_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/matplotlib_cache",
+        "pandas_display_max_columns": 80,
+        "pandas_display_width": 160,
+        "seaborn_theme": "whitegrid",
+        "figures_dpi": 180,
+        "ui_color_palette_keys": [
+          "primary",
+          "primary_dark",
+          "blue",
+          "soft_blue",
+          "green",
+          "soft_green",
+          "yellow",
+          "soft_yellow",
+          "red",
+          "soft_red",
+          "orange",
+          "soft_orange",
+          "purple",
+          "soft_purple",
+          "gray",
+          "border",
+          "text"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_02",
+      "hypothesis": "Chia dataset 80% train / 10% validation / 10% test với random_state=42 sẽ tạo ra 3 tập tách rời (disjoint) và bao phủ toàn bộ dữ liệu gốc. Sau đó append dữ liệu external schema-matched vào test set để kiểm tra khả năng generalize mà không cho external data tham gia bất kỳ bước fit nào.",
+      "conclusion": "Dataset đã được chia thành 3 tập KHÔNG overlap: train=1792 rows (80.0%), validation=224 rows (10.0%), internal test=224 rows (10.0%). Sau split, append thêm 4338 external rows vào test set, nên test_raw cuối cùng có 4562 rows. Train/validation không bị thay đổi.",
+      "result": {
+        "train_rows": 1792,
+        "validation_rows": 224,
+        "internal_test_rows": 224,
+        "external_test_rows_added": 4338,
+        "final_test_rows": 4562,
+        "main_raw_total_rows": 2240,
+        "augmented_total_rows": 6578,
+        "train_ratio_percent": "80.00%",
+        "validation_ratio_percent": "10.00%",
+        "internal_test_ratio_percent": "10.00%",
+        "external_share_of_final_test_percent": "95.09%"
+      }
+    },
+    {
+      "phase_id": "phase_03",
+      "hypothesis": "Sau khi chia split, tập train phải đủ 29 cột như kỳ vọng (Xem `EXPECTED_COLUMNS`). Missing chủ yếu nằm ở `Income` (~1% hoặc ít hơn). Các cột categorical như `Education` và `Marital_Status` phải có một số giá trị unique hợp lý để có thể group/group sau.",
+      "conclusion": "Tập train có 1792 rows × 29 cột. Tất cả quality checks đều pass (critical_ok = True). Cột income còn missing và sẽ được xử lý ở Phase 5 (feature engineering).",
+      "result": {
+        "train_overview": {
+          "rows": 1792,
+          "columns": 29,
+          "duplicate_rows": 0,
+          "duplicate_ids": 0,
+          "missing_cells": 19
+        },
+        "top_missing_columns": [
+          {
+            "column": "Income",
+            "missing_count": 19
+          },
+          {
+            "column": "MntMeatProducts",
+            "missing_count": 0
+          },
+          {
+            "column": "Z_CostContact",
+            "missing_count": 0
+          }
+        ],
+        "numeric_summary_rows": 26,
+        "categorical_summary_rows": 3,
+        "critical_quality_ok": true,
+        "failed_quality_check_count": 0
+      }
+    },
+    {
+      "phase_id": "phase_04",
+      "hypothesis": "Hypothesis: Income phân phối lệch phải (right-skew), một số khách hàng outliers. Year_Birth có một số giá trị rất cũ. Recency nhị phân (2 nhóm: mua gần đây vs lâu chưa mua). Spending mạnh tập trung ở Wines/MeatProducts. Correlation giữa MntWines, MntMeatProducts và TotalSpent sẽ rất cao (~0.7+).",
+      "conclusion": "EDA xác nhận dữ liệu marketing có Income phân phối lệch phải với outliers. Khách hàng chủ yếu sinh từ 1950–1990 (có vài outlier năm sinh rất cũ). Recency tương đối phân bố đều trong khoảng 0–99 ngày. Wines + MeatProducts chiếm phần lớn tổng chi tiêu. Campaign Response rate rất thấp (~1.5–2%).",
+      "result": {
+        "income_stats": {
+          "missing": 19,
+          "outliers_above_iqr_upper_fence": 7,
+          "min": 1730.0,
+          "max": 666666.0,
+          "mean": 51963.62210941906,
+          "median": 50965.0
+        },
+        "birth_year_stats": {
+          "min": 1899,
+          "max": 1996,
+          "mean": 1968.96,
+          "median": 1970.0
+        },
+        "recency_stats": {
+          "min": 0,
+          "max": 99,
+          "mean_days": 48.43,
+          "median_days": 49.0
+        },
+        "spending_category_top": [
+          {
+            "spending_feature": "MntWines",
+            "share_of_total_spent_percent": 49.43
+          },
+          {
+            "spending_feature": "MntMeatProducts",
+            "share_of_total_spent_percent": 28.0
+          },
+          {
+            "spending_feature": "MntGoldProds",
+            "share_of_total_spent_percent": 7.32
+          }
+        ],
+        "campaign_positive_rates": {
+          "AcceptedCmp1": 6.42,
+          "AcceptedCmp2": 1.17,
+          "AcceptedCmp3": 7.53,
+          "AcceptedCmp4": 6.98,
+          "AcceptedCmp5": 7.48,
+          "Response": 14.79
+        },
+        "raw_attribute_shape_grid": {
+          "feature_count": 29,
+          "layout": "2 attributes per row",
+          "figure": "phase4_all_29_raw_attribute_distribution_shapes.png",
+          "explanation_table_rows": 29
+        },
+        "plots_saved": [
+          "phase4_income_birth_recency_distribution.png",
+          "phase4_spending_category_totals.png",
+          "phase4_purchase_channel_totals.png",
+          "phase4_education_marital_distribution.png",
+          "phase4_campaign_response_rates.png",
+          "phase4_raw_feature_correlation_heatmap.png",
+          "phase4_all_29_raw_attribute_distribution_shapes.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_05_4",
+      "hypothesis": "Hypothesis: augmented/external test may be distribution-shifted relative to train/validation, which can explain weak test-only clustering metrics without tuning on test.",
+      "conclusion": "Distribution shift diagnostics completed. Use this phase to decide whether low augmented-test silhouette is a model-quality issue or an external-data drift issue.",
+      "result": {
+        "shift_summary": [
+          {
+            "comparison": "train_vs_augmented_test",
+            "n_features": 18,
+            "mean_psi": 1.1579976802946736,
+            "max_psi": 4.481384040675523,
+            "mean_abs_smd": 0.8303794891651716,
+            "max_abs_smd": 3.789251277331171,
+            "major_shift_features": 15,
+            "moderate_shift_features": 1,
+            "drift_conclusion": "major_shift_detected"
+          },
+          {
+            "comparison": "train_vs_external_test",
+            "n_features": 18,
+            "mean_psi": 2.316258654434599,
+            "max_psi": 12.370500201318148,
+            "mean_abs_smd": 0.8715629984534488,
+            "max_abs_smd": 3.9842630658628257,
+            "major_shift_features": 15,
+            "moderate_shift_features": 1,
+            "drift_conclusion": "major_shift_detected"
+          },
+          {
+            "comparison": "train_vs_internal_test",
+            "n_features": 18,
+            "mean_psi": 0.033944674197488166,
+            "max_psi": 0.14406424545462473,
+            "mean_abs_smd": 0.07118669754160559,
+            "max_abs_smd": 0.2501807697922818,
+            "major_shift_features": 0,
+            "moderate_shift_features": 1,
+            "drift_conclusion": "moderate_shift_detected"
+          },
+          {
+            "comparison": "train_vs_validation",
+            "n_features": 18,
+            "mean_psi": 0.031488040956979046,
+            "max_psi": 0.0626281463281966,
+            "mean_abs_smd": 0.05667946044382049,
+            "max_abs_smd": 0.1433731609060172,
+            "major_shift_features": 0,
+            "moderate_shift_features": 0,
+            "drift_conclusion": "low_shift"
+          }
+        ],
+        "high_drift_feature_count": 33,
+        "scipy_ks_available": true,
+        "plots_saved": [
+          "phase5_4_distribution_shift_psi_heatmap.png",
+          "phase5_4_distribution_shift_boxplots.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_05",
+      "hypothesis": "MarketingFeatureEngineer sẽ làm sạch + tạo 30+ feature mới theo hướng outlier-aware. Income/Age/Tenure outliers được giữ nguyên để model có thể học, đồng thời được đánh dấu bằng cờ outlier và bổ sung biến signed log1p để giảm ảnh hưởng numeric cực trị. Education/Marital sẽ được gom nhóm (5 → 3 nhãn cho Education, 8 → 4 nhãn cho Marital). Sau khi engineering, 3 split phải có row count không đổi (chỉ transform).",
+      "conclusion": "Tất cả cleaning rules đã fit trên TRAIN, sau đó apply đồng nhất cho train/val/test. IQR cận trên Income = 118059.0 chỉ dùng để flag outlier, không clip. Age ngoài 18–100 cũng được giữ lại và gắn cờ Age_Outlier, không chuyển thành NaN. Engineered features (TotalSpent, TotalPurchases, Family_Size, ratios, log1p signals…) tạo sẵn để Phase 11 chọn bộ feature cho clustering.",
+      "result": {
+        "cleaning_rules": [
+          "reference_date = 2014-06-29",
+          "reference_year = 2014",
+          "age_flag_range = [18, 100]",
+          "income_lower_outlier_threshold = 0.0",
+          "income_upper_outlier_threshold = 118059.0",
+          "outliers_preserved = True",
+          "log1p_features_added = Income_Log1p, Age_Log1p, Customer_Tenure_Days_Log1p"
+        ],
+        "missing_stats_after_fe": {
+          "train_age_missing": 0,
+          "val_age_missing": 0,
+          "test_age_missing": 0,
+          "train_income_missing_after_preserve": 19,
+          "val_income_missing_after_preserve": 2,
+          "test_income_missing_after_preserve": 55
+        },
+        "mean_by_split": {
+          "train_mean_age": 45.0446,
+          "train_mean_income": 51963.6221,
+          "train_mean_total_spent": 597.014
+        },
+        "critical_quality_ok": true
+      }
+    },
+    {
+      "phase_id": "phase_07",
+      "hypothesis": "Hypothesis: Chọn 4 numeric clustering features làm input cho K-Means. Tất cả features được chọn từ Phase 4 heatmap ranking và Phase 5 feature engineering. Cần loại bỏ: ID (identifier), raw date, raw duplicate, target-leakage (Response, Complain), constant fields (Z_CostContact, Z_Revenue).",
+      "conclusion": "Đã chốt 4 numeric features cho mô hình. Tất cả quality checks pass. Phase 7 sẽ preprocess numeric-only input.",
+      "result": {
+        "feature_role_summary": [
+          {
+            "group": "Numeric clustering features",
+            "count": 4
+          },
+          {
+            "group": "Categorical clustering features",
+            "count": 0
+          },
+          {
+            "group": "Profiling/report features",
+            "count": 50
+          },
+          {
+            "group": "Excluded/reference features",
+            "count": 22
+          }
+        ],
+        "feature_matrix_shape": {
+          "train": [
+            1792,
+            4
+          ],
+          "validation": [
+            224,
+            4
+          ],
+          "test": [
+            4562,
+            4
+          ],
+          "full": [
+            6578,
+            4
+          ]
+        },
+        "missing_values_in_clustering_features": {
+          "Age": 0,
+          "Income": 0,
+          "NumWebVisitsMonth": 0,
+          "Recency": 0
+        },
+        "critical_quality_ok": true
+      }
+    },
+    {
+      "phase_id": "phase_08",
+      "hypothesis": "Hypothesis: low silhouette should be improved through validation-only experiments over balanced feature subsets, skew/outlier-aware preprocessing, optional PCA retained spaces, using one fixed reference K without tuning on test.",
+      "conclusion": "Phase 8 selected S3_compact_business + winsor_log1p_robust + pca_90, fixed reference K=8, validation silhouette=0.2952. Test data was not used to select this configuration. FINAL_K is selected later.",
+      "result": {
+        "selected_feature_set_id": "S3_compact_business",
+        "selected_preprocess_id": "winsor_log1p_robust",
+        "selected_pca_id": "pca_90",
+        "pca_used_for_clustering": true,
+        "phase8_reference_k": 8,
+        "selected_validation_silhouette": 0.29521145694101436,
+        "selected_validation_davies_bouldin": 1.0469702513367367,
+        "selected_validation_dunn_index": 0.05512235883382157,
+        "selected_validation_balance_ratio": 0.34782608695652173,
+        "processed_matrix_shape": {
+          "X_train_processed": [
+            1792,
+            3
+          ],
+          "X_val_processed": [
+            224,
+            3
+          ],
+          "X_test_processed": [
+            4562,
+            3
+          ],
+          "X_internal_test_processed": [
+            224,
+            3
+          ],
+          "X_external_test_processed": [
+            4338,
+            3
+          ]
+        },
+        "plots_saved": [
+          "phase8_model_space_top_configs.png",
+          "phase8_model_space_selection_summary.png",
+          "phase7_preprocessing_pipeline_summary.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_10",
+      "hypothesis": "Hypothesis: Kết hợp 6 yếu tố (silhouette 25%, Davies-Bouldin 20%, Calinski-Harabasz 15%, balance 15%, elbow signal 10%, business_interpretability 10%, cluster_size_score 5%) sẽ chọn được FINAL_K có cluster hợp lý cho marketing. Empty cluster hoặc cluster < 1% tổng sẽ bị penalty/loại. Các K có smallest_cluster_percent ≥ 3% sẽ được đánh dấu 'Candidate'.",
+      "conclusion": "FINAL_K = 2 được chọn dựa trên combined selection score. Cluster nhỏ nhất = 45.09%, lớn nhất = 54.91%. Số cluster = FINAL_K, phân bố khá cân đối.",
+      "result": {
+        "final_k_selected": 2,
+        "top_candidates": [
+          {
+            "k": 2,
+            "final_selection_score": 0.654745
+          },
+          {
+            "k": 5,
+            "final_selection_score": 0.574089
+          },
+          {
+            "k": 6,
+            "final_selection_score": 0.558938
+          }
+        ],
+        "score_for_selected_k": 0.654745,
+        "selected_cluster_count": 2,
+        "smallest_cluster_percent": 45.0893,
+        "largest_cluster_percent": 54.9107,
+        "csv_logs_saved": [
+          "phase10_k_selection_score.csv",
+          "phase10_final_k_decision.csv",
+          "phase10_selected_k_cluster_distribution.csv",
+          "phase10_selection_reasoning.csv"
+        ],
+        "plots_saved": [
+          "phase10_final_k_selection_metrics.png",
+          "phase10_k_candidate_score_components.png",
+          "phase10_normalization_score_lines.png",
+          "phase10_selected_k_pca_projection.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_11",
+      "hypothesis": "Reference_KMeans_K8 (k-means++, n_init=50) sẽ vượt trội so với 3 baselines: Random_Assignment, Single_Cluster (K=1), KMeans_random_init_nInit1. Nếu không vượt, kết quả clustering không có ý nghĩa. Nếu FINAL_K chưa tồn tại ở thời điểm chạy Phase 11, đây là reference comparison trước K search.",
+      "conclusion": "Reference_KMeans_K8 silhouette = 0.310 (Random = -0.039, High-variance = 0.276). Reference_KMeans_K8 vượt baselines → clustering học được cấu trúc tốt hơn baseline ngẫu nhiên.",
+      "result": {
+        "metrics_table": [
+          {
+            "baseline": "Random_Assignment",
+            "n_clusters": 8,
+            "silhouette": -0.0391,
+            "davies_bouldin": 49.8935,
+            "calinski_harabasz": 1.0899,
+            "inertia": 607.89
+          },
+          {
+            "baseline": "Single_Cluster_K1",
+            "n_clusters": 1,
+            "silhouette": NaN,
+            "davies_bouldin": NaN,
+            "calinski_harabasz": NaN,
+            "inertia": NaN
+          },
+          {
+            "baseline": "KMeans_RandomInit_nInit1",
+            "n_clusters": 8,
+            "silhouette": 0.2757,
+            "davies_bouldin": 1.0944,
+            "calinski_harabasz": 1049.965,
+            "inertia": 607.89
+          },
+          {
+            "baseline": "Reference_KMeans_K8",
+            "n_clusters": 8,
+            "silhouette": 0.3097,
+            "davies_bouldin": 1.0475,
+            "calinski_harabasz": 1088.6012,
+            "inertia": 607.89
+          }
+        ],
+        "reference_model_name": "Reference_KMeans_K8",
+        "reference_silhouette": 0.3097,
+        "reference_davies_bouldin": 1.0475,
+        "random_silhouette": -0.0391,
+        "high_variance_silhouette": 0.2757,
+        "single_cluster_silhouette": null,
+        "plot_saved": "phase8_5_baseline_comparison.png"
+      }
+    },
+    {
+      "phase_id": "phase_12",
+      "hypothesis": "Hypothesis: Với K ∈ [2..12], K-Means (k-means++, n_init=50, lloyd) sẽ cho inertia giảm đều đặn (elbow curve). Có 1+ giá trị K mà inertia_drop_percent giảm mạnh (elbow). Silhouette peak sẽ nằm trong [2..12]. Không có empty cluster nào (vì n_init=10 dùng k-means++).",
+      "conclusion": "K-Means search đã chạy 11 giá trị K (2–12). K tốt nhất theo silhouette = 2, theo Davies-Bouldin = 4, theo Calinski-Harabasz = 2, theo combined rank = 2. Tất cả K đều converge, không empty cluster. Phase 13 sẽ dùng combined rank + business rule để chọn FINAL_K.",
+      "result": {
+        "best_silhouette_k": 2,
+        "best_davies_bouldin_k": 4,
+        "best_calinski_harabasz_k": 2,
+        "best_combined_rank_k": 2,
+        "best_silhouette_score": 0.4098633814755025,
+        "best_combined_rank_score": 5.0,
+        "no_empty_clusters": true,
+        "csv_logs_saved": [
+          "phase9_kmeans_k_search_results.csv",
+          "phase9_cluster_distribution_by_k.csv",
+          "phase9_k_search_config.csv"
+        ],
+        "plots_saved": [
+          "phase9_kmeans_k_search_metrics.png",
+          "phase9_kmeans_runtime_iterations.png",
+          "phase9_cluster_size_percent_across_k.png",
+          "phase9_all_k_pca_projection_grid.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_13",
+      "hypothesis": "Hypothesis: Kết hợp 6 yếu tố (silhouette 25%, Davies-Bouldin 20%, Calinski-Harabasz 15%, balance 15%, elbow signal 10%, business_interpretability 10%, cluster_size_score 5%) sẽ chọn được FINAL_K có cluster hợp lý cho marketing. Empty cluster hoặc cluster < 1% tổng sẽ bị penalty/loại. Các K có smallest_cluster_percent ≥ 3% sẽ được đánh dấu 'Candidate'.",
+      "conclusion": "FINAL_K = 2 được chọn dựa trên combined selection score. Cluster nhỏ nhất = 43.86%, lớn nhất = 56.14%. Số cluster = FINAL_K, phân bố khá cân đối.",
+      "result": {
+        "final_k_selected": 2,
+        "top_candidates": [
+          {
+            "k": 2,
+            "final_selection_score": 0.864334
+          },
+          {
+            "k": 5,
+            "final_selection_score": 0.644915
+          },
+          {
+            "k": 4,
+            "final_selection_score": 0.56544
+          }
+        ],
+        "score_for_selected_k": 0.864334,
+        "selected_cluster_count": 2,
+        "smallest_cluster_percent": 43.8616,
+        "largest_cluster_percent": 56.1384,
+        "csv_logs_saved": [
+          "phase10_k_selection_score.csv",
+          "phase10_final_k_decision.csv",
+          "phase10_selected_k_cluster_distribution.csv",
+          "phase10_selection_reasoning.csv"
+        ],
+        "plots_saved": [
+          "phase10_final_k_selection_metrics.png",
+          "phase10_k_candidate_score_components.png",
+          "phase10_normalization_score_lines.png",
+          "phase10_selected_k_pca_projection.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_14",
+      "hypothesis": "FINAL_K được chọn ở Phase 13 cần cân bằng giữa bias và variance. Bias proxy được đo bằng silhouette gap so với K tốt nhất. Variance proxy được đo bằng cluster size CV, số cụm quá nhỏ và số cụm quá lớn.",
+      "conclusion": "FINAL_K=2 có silhouette=0.4099, silhouette_gap=0.0000, cluster_size_cv=0.1228, tiny_clusters=0, huge_clusters=1. Verdict: HIGH VARIANCE RISK — FINAL_K có chất lượng tách cụm ổn nhưng kích thước cụm mất cân đối.",
+      "result": {
+        "diagnostics_table": [
+          {
+            "k": 2,
+            "silhouette": 0.4099,
+            "observed_clusters": 2,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 1,
+            "cluster_size_min": 786,
+            "cluster_size_max": 1006,
+            "cluster_size_std": 110.0,
+            "cluster_size_cv": 0.1228,
+            "smallest_cluster_percent": 43.8616,
+            "largest_cluster_percent": 56.1384,
+            "is_final_k": true,
+            "bias_signal": "Good separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 3,
+            "silhouette": 0.3294,
+            "observed_clusters": 3,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 472,
+            "cluster_size_max": 712,
+            "cluster_size_std": 98.2695,
+            "cluster_size_cv": 0.1645,
+            "smallest_cluster_percent": 26.3393,
+            "largest_cluster_percent": 39.7321,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 4,
+            "silhouette": 0.3423,
+            "observed_clusters": 4,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 298,
+            "cluster_size_max": 674,
+            "cluster_size_std": 140.3353,
+            "cluster_size_cv": 0.3132,
+            "smallest_cluster_percent": 16.6295,
+            "largest_cluster_percent": 37.6116,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 5,
+            "silhouette": 0.3318,
+            "observed_clusters": 5,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 270,
+            "cluster_size_max": 448,
+            "cluster_size_std": 75.8119,
+            "cluster_size_cv": 0.2115,
+            "smallest_cluster_percent": 15.067,
+            "largest_cluster_percent": 25.0,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 6,
+            "silhouette": 0.3111,
+            "observed_clusters": 6,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 238,
+            "cluster_size_max": 377,
+            "cluster_size_std": 45.0765,
+            "cluster_size_cv": 0.1509,
+            "smallest_cluster_percent": 13.2812,
+            "largest_cluster_percent": 21.0379,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 7,
+            "silhouette": 0.3083,
+            "observed_clusters": 7,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 179,
+            "cluster_size_max": 343,
+            "cluster_size_std": 57.4755,
+            "cluster_size_cv": 0.2245,
+            "smallest_cluster_percent": 9.9888,
+            "largest_cluster_percent": 19.1406,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 8,
+            "silhouette": 0.3097,
+            "observed_clusters": 8,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 167,
+            "cluster_size_max": 299,
+            "cluster_size_std": 41.3401,
+            "cluster_size_cv": 0.1846,
+            "smallest_cluster_percent": 9.3192,
+            "largest_cluster_percent": 16.6853,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 9,
+            "silhouette": 0.2996,
+            "observed_clusters": 9,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 109,
+            "cluster_size_max": 289,
+            "cluster_size_std": 54.4354,
+            "cluster_size_cv": 0.2734,
+            "smallest_cluster_percent": 6.0826,
+            "largest_cluster_percent": 16.1272,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 10,
+            "silhouette": 0.2857,
+            "observed_clusters": 10,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 107,
+            "cluster_size_max": 271,
+            "cluster_size_std": 58.6955,
+            "cluster_size_cv": 0.3275,
+            "smallest_cluster_percent": 5.971,
+            "largest_cluster_percent": 15.1228,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 11,
+            "silhouette": 0.2667,
+            "observed_clusters": 11,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 102,
+            "cluster_size_max": 261,
+            "cluster_size_std": 44.1268,
+            "cluster_size_cv": 0.2709,
+            "smallest_cluster_percent": 5.692,
+            "largest_cluster_percent": 14.5647,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "Controlled variance risk"
+          },
+          {
+            "k": 12,
+            "silhouette": 0.2668,
+            "observed_clusters": 12,
+            "n_tiny_clusters": 1,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 88,
+            "cluster_size_max": 227,
+            "cluster_size_std": 37.9656,
+            "cluster_size_cv": 0.2542,
+            "smallest_cluster_percent": 4.9107,
+            "largest_cluster_percent": 12.6674,
+            "is_final_k": false,
+            "bias_signal": "Moderate separation",
+            "variance_signal": "High variance risk"
+          }
+        ],
+        "final_k": 2,
+        "final_silhouette": 0.4099,
+        "maximum_silhouette": 0.4099,
+        "silhouette_gap": 0.0,
+        "final_cluster_size_cv": 0.1228,
+        "final_n_tiny_clusters": 0,
+        "final_n_huge_clusters": 1,
+        "verdict": "HIGH VARIANCE RISK — FINAL_K có chất lượng tách cụm ổn nhưng kích thước cụm mất cân đối.",
+        "plot_saved": "phase16_bias_variance_diagnostics.png"
+      }
+    },
+    {
+      "phase_id": "phase_15_5",
+      "hypothesis": "SHAP TreeExplainer se xac dinh duoc top features quyet dinh cluster assignment. Random Forest proxy se dat training accuracy cao (>0.9) vi cluster co the phan biet tot qua processed features. SHAP values giup interpret business logic cho moi cluster.",
+      "conclusion": "RF proxy dat training accuracy 1.0000. SHAP values giai thich duoc top features cho moi cluster (top 10/cluster).",
+      "result": {
+        "rf_train_accuracy": 1.0,
+        "n_classes": 2,
+        "shap_sample_size": 800,
+        "top_features_table_first_20": [
+          {
+            "cluster": 0,
+            "rank": 1,
+            "feature_index": 2,
+            "feature_name": "feat_2",
+            "mean_abs_shap": 0.2834
+          },
+          {
+            "cluster": 0,
+            "rank": 2,
+            "feature_index": 0,
+            "feature_name": "feat_0",
+            "mean_abs_shap": 0.2025
+          },
+          {
+            "cluster": 0,
+            "rank": 3,
+            "feature_index": 3,
+            "feature_name": "feat_3",
+            "mean_abs_shap": 0.0565
+          },
+          {
+            "cluster": 0,
+            "rank": 4,
+            "feature_index": 1,
+            "feature_name": "feat_1",
+            "mean_abs_shap": 0.0089
+          },
+          {
+            "cluster": 1,
+            "rank": 1,
+            "feature_index": 2,
+            "feature_name": "feat_2",
+            "mean_abs_shap": 0.2834
+          },
+          {
+            "cluster": 1,
+            "rank": 2,
+            "feature_index": 0,
+            "feature_name": "feat_0",
+            "mean_abs_shap": 0.2025
+          },
+          {
+            "cluster": 1,
+            "rank": 3,
+            "feature_index": 3,
+            "feature_name": "feat_3",
+            "mean_abs_shap": 0.0565
+          },
+          {
+            "cluster": 1,
+            "rank": 4,
+            "feature_index": 1,
+            "feature_name": "feat_1",
+            "mean_abs_shap": 0.0089
+          }
+        ],
+        "plot_saved": "phase15_5_shap_cluster_importance.png"
+      }
+    },
+    {
+      "phase_id": "phase_15",
+      "hypothesis": "FINAL_K=2 sẽ tạo ra clustering ổn định khi train trên nhiều subsamples khác nhau. Nếu mean ARI giữa các cặp subsample >= 0.70, có thể xem segmentation tương đối ổn định.",
+      "conclusion": "Mean ARI = 0.9929, Std ARI = 0.0064. Verdict: EXCELLENT — clustering rất ổn định qua các subsamples.",
+      "result": {
+        "mean_ari": 0.992874,
+        "std_ari": 0.006393,
+        "min_ari": 0.975596,
+        "max_ari": 1.0,
+        "n_valid_pairs": 45,
+        "stability_verdict": "EXCELLENT — clustering rất ổn định qua các subsamples.",
+        "plot_saved": "phase17_subsample_cv_ari.png",
+        "pairwise_ari_table": [
+          {
+            "fold_i": 1,
+            "fold_j": 2,
+            "common_samples": 1144,
+            "ari": 0.986049
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 3,
+            "common_samples": 1135,
+            "ari": 0.996475
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 4,
+            "common_samples": 1156,
+            "ari": 0.993084
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 5,
+            "common_samples": 1147,
+            "ari": 0.996512
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 6,
+            "common_samples": 1149,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 7,
+            "common_samples": 1131,
+            "ari": 0.992932
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 8,
+            "common_samples": 1150,
+            "ari": 0.979213
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 9,
+            "common_samples": 1141,
+            "ari": 0.986007
+          },
+          {
+            "fold_i": 1,
+            "fold_j": 10,
+            "common_samples": 1151,
+            "ari": 0.993053
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 3,
+            "common_samples": 1152,
+            "ari": 0.993061
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 4,
+            "common_samples": 1148,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 5,
+            "common_samples": 1146,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 6,
+            "common_samples": 1127,
+            "ari": 0.985839
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 7,
+            "common_samples": 1158,
+            "ari": 0.996545
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 8,
+            "common_samples": 1158,
+            "ari": 0.982783
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 9,
+            "common_samples": 1141,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 2,
+            "fold_j": 10,
+            "common_samples": 1140,
+            "ari": 0.996491
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 4,
+            "common_samples": 1148,
+            "ari": 0.996515
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 5,
+            "common_samples": 1154,
+            "ari": 0.996533
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 6,
+            "common_samples": 1133,
+            "ari": 0.996468
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 7,
+            "common_samples": 1143,
+            "ari": 0.989518
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 8,
+            "common_samples": 1142,
+            "ari": 0.975596
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 9,
+            "common_samples": 1139,
+            "ari": 0.992979
+          },
+          {
+            "fold_i": 3,
+            "fold_j": 10,
+            "common_samples": 1155,
+            "ari": 0.993078
+          },
+          {
+            "fold_i": 4,
+            "fold_j": 5,
+            "common_samples": 1141,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 4,
+            "fold_j": 6,
+            "common_samples": 1154,
+            "ari": 0.993072
+          },
+          {
+            "fold_i": 4,
+            "fold_j": 7,
+            "common_samples": 1146,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 4,
+            "fold_j": 8,
+            "common_samples": 1148,
+            "ari": 0.986095
+          },
+          {
+            "fold_i": 4,
+            "fold_j": 9,
+            "common_samples": 1152,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 4,
+            "fold_j": 10,
+            "common_samples": 1149,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 5,
+            "fold_j": 6,
+            "common_samples": 1149,
+            "ari": 0.996518
+          },
+          {
+            "fold_i": 5,
+            "fold_j": 7,
+            "common_samples": 1155,
+            "ari": 0.996536
+          },
+          {
+            "fold_i": 5,
+            "fold_j": 8,
+            "common_samples": 1144,
+            "ari": 0.986046
+          },
+          {
+            "fold_i": 5,
+            "fold_j": 9,
+            "common_samples": 1151,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 5,
+            "fold_j": 10,
+            "common_samples": 1147,
+            "ari": 0.996512
+          },
+          {
+            "fold_i": 6,
+            "fold_j": 7,
+            "common_samples": 1146,
+            "ari": 0.993024
+          },
+          {
+            "fold_i": 6,
+            "fold_j": 8,
+            "common_samples": 1147,
+            "ari": 0.979157
+          },
+          {
+            "fold_i": 6,
+            "fold_j": 9,
+            "common_samples": 1142,
+            "ari": 0.98602
+          },
+          {
+            "fold_i": 6,
+            "fold_j": 10,
+            "common_samples": 1141,
+            "ari": 0.992992
+          },
+          {
+            "fold_i": 7,
+            "fold_j": 8,
+            "common_samples": 1148,
+            "ari": 0.986093
+          },
+          {
+            "fold_i": 7,
+            "fold_j": 9,
+            "common_samples": 1144,
+            "ari": 0.996503
+          },
+          {
+            "fold_i": 7,
+            "fold_j": 10,
+            "common_samples": 1143,
+            "ari": 1.0
+          },
+          {
+            "fold_i": 8,
+            "fold_j": 9,
+            "common_samples": 1151,
+            "ari": 0.986125
+          },
+          {
+            "fold_i": 8,
+            "fold_j": 10,
+            "common_samples": 1131,
+            "ari": 0.989403
+          },
+          {
+            "fold_i": 9,
+            "fold_j": 10,
+            "common_samples": 1144,
+            "ari": 0.996502
+          }
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_16",
+      "hypothesis": "FINAL_K=2 cần có silhouette ổn định qua bootstrap và nên có bằng chứng thống kê khi so sánh với K lân cận. Nếu CI quá rộng hoặc p-value lớn, lựa chọn K cần được xem xét cùng stability và business interpretability.",
+      "conclusion": "FINAL_K=2 có bootstrap silhouette mean=0.4104, 95% CI=[0.3956, 0.4257], CI width=0.0301. Có ít nhất một khác biệt có ý nghĩa thống kê so với K lân cận.",
+      "result": {
+        "bootstrap": {
+          "silhouette_mean": 0.410384,
+          "silhouette_std": 0.007832,
+          "ci_95_low": 0.395594,
+          "ci_95_high": 0.42571,
+          "ci_95_width": 0.030116,
+          "n_valid_resamples": 1000
+        },
+        "permutation_tests": [
+          {
+            "comparison": "K=2 vs K=3",
+            "final_k": 2,
+            "candidate_k": 3,
+            "obs_silhouette_diff": 0.080478,
+            "p_value": 0.001996,
+            "alpha": 0.05,
+            "n_eval_samples": 1792,
+            "verdict": "SIGNIFICANT",
+            "test_status": "Success"
+          }
+        ],
+        "ci_stability_verdict": "Ổn định",
+        "significance_verdict": "Có ít nhất một khác biệt có ý nghĩa thống kê so với K lân cận.",
+        "plot_saved": "phase18_statistical_significance.png"
+      }
+    },
+    {
+      "phase_id": "phase_17",
+      "hypothesis": "At FINAL_K=2, K-Means should provide a balanced segmentation. K smaller than FINAL_K may merge different customer behaviors, while K larger than FINAL_K may fragment customer segments into small clusters.",
+      "conclusion": "K-Evolution visualization supports FINAL_K=2 as a balanced choice. At FINAL_K, there are 0 clusters under 5% of training samples.",
+      "result": {
+        "selected_final_k_distribution": [
+          {
+            "cluster": 0,
+            "customers": 1006,
+            "percent": 56.1384
+          },
+          {
+            "cluster": 1,
+            "customers": 786,
+            "percent": 43.8616
+          }
+        ],
+        "k_evolution_decision": [
+          {
+            "decision_item": "Selected FINAL_K",
+            "value": 2,
+            "explanation": "Final K selected from Phase 13."
+          },
+          {
+            "decision_item": "K values visualized in PCA",
+            "value": "2, 3, 4, 5, 12",
+            "explanation": "Includes low-K baseline, selected K, high-K comparison, and top candidate K values."
+          },
+          {
+            "decision_item": "Main visualization purpose",
+            "value": "K-evolution comparison",
+            "explanation": "Shows how customer segments become more granular as K increases."
+          },
+          {
+            "decision_item": "Final K interpretation",
+            "value": "Balanced segmentation",
+            "explanation": "Selected K is treated as the best compromise between separation, balance, and business usability."
+          },
+          {
+            "decision_item": "Next phase",
+            "value": "Train final K-Means model",
+            "explanation": "Phase 18 will build the final model using FINAL_K."
+          }
+        ],
+        "fragmentation_risk_for_final_k": 0,
+        "csv_logs_saved": [
+          "phase19_k_evolution_metrics.csv",
+          "phase19_k_evolution_distribution_summary.csv",
+          "phase19_fragmentation_risk.csv",
+          "phase19_projection_summary.csv",
+          "phase19_evolution_decision_summary.csv"
+        ],
+        "plots_saved": [
+          "phase19_k_evolution_core_metrics.png",
+          "phase19_k_evolution_cluster_balance.png",
+          "phase19_cluster_percent_evolution_across_k.png",
+          "phase19_k_evolution_pca_projection_panels.png",
+          "phase19_selected_final_k_distribution.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_18",
+      "hypothesis": "K-Means cuối cùng được re-fit với n_init=50 và max_iter=500 trên training matrix tại FINAL_K. Phase 18 dùng validation set để validate mô hình; test-only evaluation được tách sang Phase 23.",
+      "conclusion": "K-Means final model đã fit xong với FINAL_K=2. validation silhouette=0.3688, validation Davies-Bouldin=1.0845. Train được dùng để fit; test sẽ được đánh giá riêng ở Phase 23. Model artifact saved tại `/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase20_final_kmeans_model.joblib`.",
+      "result": {
+        "final_model_n_iter": 5,
+        "final_model_inertia": 1686.5362257068618,
+        "validation_metrics": [
+          {
+            "split": "validation",
+            "rows": 224,
+            "processed_features": 3,
+            "observed_clusters": 2,
+            "silhouette_score": 0.3687845964820498,
+            "davies_bouldin_score": 1.0844535781414504,
+            "calinski_harabasz_score": 158.1261347116272,
+            "mean_centroid_distance": 0.9374925689639539,
+            "median_centroid_distance": 0.9404044374276577,
+            "std_centroid_distance": 0.3264442689648147,
+            "min_centroid_distance": 0.1120170974252568,
+            "max_centroid_distance": 2.1382164374411006
+          }
+        ],
+        "validation_cluster_distribution": [
+          {
+            "Split": "validation",
+            "Cluster": 0,
+            "customers": 136,
+            "percent": 60.7143
+          },
+          {
+            "Split": "validation",
+            "Cluster": 1,
+            "customers": 88,
+            "percent": 39.2857
+          }
+        ],
+        "test_evaluation_deferred_to": "phase_23",
+        "artifact_saved": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase20_final_kmeans_model.joblib",
+        "csv_logs_saved": [
+          "phase20_train_clustered.csv",
+          "phase20_validation_clustered.csv",
+          "phase20_test_clustered.csv",
+          "phase20_clustered_results.csv",
+          "phase20_validation_metrics.csv",
+          "phase20_validation_metrics_only.csv",
+          "phase20_cluster_distribution.csv",
+          "phase20_validation_cluster_distribution.csv",
+          "phase20_final_kmeans_centroids.csv",
+          "phase20_model_summary.csv"
+        ],
+        "plots_saved": [
+          "phase20_validation_kmeans_distribution_and_metrics.png",
+          "phase20_validation_kmeans_pca_projection.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_19",
+      "hypothesis": "Hypothesis: PyTorch K-Means tracking implement thủ công (hoặc NumPy fallback nếu không có torch) phải cho cluster labels trùng với sklearn K-Means ở ARI >= 0.85 và NMI >= 0.75 (vì cùng thuật toán, chỉ backend khác). Inertia tracking sẽ dao động quanh inertia của sklearn với sai số < 1%.",
+      "conclusion": "Custom tracker (PyTorch CPU) đã reproduce kết quả sklearn với ARI = 1.0000, NMI = 1.0000, matched accuracy = 100.00%. Convergence sau 8 iterations.",
+      "result": {
+        "backend": "PyTorch CPU",
+        "torch_available": true,
+        "actual_iterations": 8,
+        "converged": true,
+        "tracked_inertia": 1686.5362548828125,
+        "sklearn_inertia": 1686.5362257068618,
+        "inertia_delta_percent": 1.7299332331786677e-06,
+        "ari_to_sklearn_final": 1.0,
+        "nmi_to_sklearn_final": 1.0,
+        "matched_accuracy_percent": 100.0,
+        "artifact_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase13_pytorch_kmeans_tracking.pt",
+        "csv_logs_saved": [
+          "phase13_pytorch_tracking_log.csv",
+          "phase13_model_comparison.csv",
+          "phase13_label_alignment.csv",
+          "phase13_centroid_summary.csv",
+          "phase13_distribution_comparison.csv",
+          "phase13_backend_summary.csv",
+          "phase13_quality_checks.csv",
+          "phase13_run_summary.json"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_20",
+      "hypothesis": "Hypothesis: Cluster sẽ reproduce được ở validation/test với high stability — metric drift (silhouette, inertia normalized) < 10% so với train. Distribution drift (% cluster size) < 5% absolute. Nếu drift lớn → overfitting warning hoặc data không đủ homogeneous across splits.",
+      "conclusion": "Stability status: Needs Review (Unstable / High drift signal). High severity issues: 2, total warnings: 4. Phase 20 đánh dấu accept with caution - cần review chi tiết.",
+      "result": {
+        "overall_stability_status": "Needs Review",
+        "overall_stability_level": "Unstable / High drift signal",
+        "warning_count": 4,
+        "high_severity_count": 2,
+        "internal_metrics_by_split": [
+          {
+            "split": "train",
+            "rows": 1792,
+            "processed_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "silhouette_score": 0.4098633814755025,
+            "davies_bouldin_score": 0.9732202542616495,
+            "calinski_harabasz_score": 1610.625230183468,
+            "mean_centroid_distance": 0.9068831743827513,
+            "median_centroid_distance": 0.8887731709198876,
+            "std_centroid_distance": 0.3445436915726739,
+            "min_centroid_distance": 0.06130660944579551,
+            "max_centroid_distance": 2.1828514789225197
+          },
+          {
+            "split": "validation",
+            "rows": 224,
+            "processed_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "silhouette_score": 0.3687845964820498,
+            "davies_bouldin_score": 1.0844535781414504,
+            "calinski_harabasz_score": 158.1261347116272,
+            "mean_centroid_distance": 0.9374925689639539,
+            "median_centroid_distance": 0.9404044374276577,
+            "std_centroid_distance": 0.3264442689648147,
+            "min_centroid_distance": 0.1120170974252568,
+            "max_centroid_distance": 2.1382164374411006
+          },
+          {
+            "split": "test",
+            "rows": 4562,
+            "processed_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "silhouette_score": 0.2766603888246397,
+            "davies_bouldin_score": 1.4379618098277054,
+            "calinski_harabasz_score": 1519.9283966186647,
+            "mean_centroid_distance": 1.0511764340834373,
+            "median_centroid_distance": 1.0206574071607393,
+            "std_centroid_distance": 0.3385309587297267,
+            "min_centroid_distance": 0.07782082571685853,
+            "max_centroid_distance": 2.0292441451805305
+          },
+          {
+            "split": "full",
+            "rows": 6578,
+            "processed_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "silhouette_score": 0.3563964619726144,
+            "davies_bouldin_score": 0.9121021433068595,
+            "calinski_harabasz_score": 2181.8821502410688,
+            "mean_centroid_distance": 1.144689418630916,
+            "median_centroid_distance": 1.1372266445332053,
+            "std_centroid_distance": 0.14247331128840324,
+            "min_centroid_distance": 0.4677015912452142,
+            "max_centroid_distance": 2.237717310864082
+          }
+        ],
+        "metric_drift_from_train": [
+          {
+            "split": "train",
+            "metric": "silhouette_score",
+            "train_value": 0.4098633814755025,
+            "split_value": 0.4098633814755025,
+            "absolute_drift": 0.0,
+            "relative_drift_percent": 0.0
+          },
+          {
+            "split": "train",
+            "metric": "davies_bouldin_score",
+            "train_value": 0.9732202542616495,
+            "split_value": 0.9732202542616495,
+            "absolute_drift": 0.0,
+            "relative_drift_percent": 0.0
+          },
+          {
+            "split": "train",
+            "metric": "calinski_harabasz_score",
+            "train_value": 1610.625230183468,
+            "split_value": 1610.625230183468,
+            "absolute_drift": 0.0,
+            "relative_drift_percent": 0.0
+          },
+          {
+            "split": "train",
+            "metric": "mean_centroid_distance",
+            "train_value": 0.9068831743827513,
+            "split_value": 0.9068831743827513,
+            "absolute_drift": 0.0,
+            "relative_drift_percent": 0.0
+          },
+          {
+            "split": "train",
+            "metric": "median_centroid_distance",
+            "train_value": 0.8887731709198876,
+            "split_value": 0.8887731709198876,
+            "absolute_drift": 0.0,
+            "relative_drift_percent": 0.0
+          },
+          {
+            "split": "train",
+            "metric": "std_centroid_distance",
+            "train_value": 0.3445436915726739,
+            "split_value": 0.3445436915726739,
+            "absolute_drift": 0.0,
+            "relative_drift_percent": 0.0
+          },
+          {
+            "split": "validation",
+            "metric": "silhouette_score",
+            "train_value": 0.4098633814755025,
+            "split_value": 0.3687845964820498,
+            "absolute_drift": -0.04107878499345269,
+            "relative_drift_percent": -10.022555527056268
+          },
+          {
+            "split": "validation",
+            "metric": "davies_bouldin_score",
+            "train_value": 0.9732202542616495,
+            "split_value": 1.0844535781414504,
+            "absolute_drift": 0.1112333238798009,
+            "relative_drift_percent": 11.42940905645146
+          },
+          {
+            "split": "validation",
+            "metric": "calinski_harabasz_score",
+            "train_value": 1610.625230183468,
+            "split_value": 158.1261347116272,
+            "absolute_drift": -1452.4990954718407,
+            "relative_drift_percent": -90.18231356691122
+          },
+          {
+            "split": "validation",
+            "metric": "mean_centroid_distance",
+            "train_value": 0.9068831743827513,
+            "split_value": 0.9374925689639539,
+            "absolute_drift": 0.030609394581202598,
+            "relative_drift_percent": 3.3752301780255394
+          },
+          {
+            "split": "validation",
+            "metric": "median_centroid_distance",
+            "train_value": 0.8887731709198876,
+            "split_value": 0.9404044374276577,
+            "absolute_drift": 0.05163126650777006,
+            "relative_drift_percent": 5.809273749153709
+          },
+          {
+            "split": "validation",
+            "metric": "std_centroid_distance",
+            "train_value": 0.3445436915726739,
+            "split_value": 0.3264442689648147,
+            "absolute_drift": -0.018099422607859184,
+            "relative_drift_percent": -5.253157451597545
+          },
+          {
+            "split": "test",
+            "metric": "silhouette_score",
+            "train_value": 0.4098633814755025,
+            "split_value": 0.2766603888246397,
+            "absolute_drift": -0.13320299265086277,
+            "relative_drift_percent": -32.49936409818653
+          },
+          {
+            "split": "test",
+            "metric": "davies_bouldin_score",
+            "train_value": 0.9732202542616495,
+            "split_value": 1.4379618098277054,
+            "absolute_drift": 0.4647415555660559,
+            "relative_drift_percent": 47.75296789508765
+          },
+          {
+            "split": "test",
+            "metric": "calinski_harabasz_score",
+            "train_value": 1610.625230183468,
+            "split_value": 1519.9283966186647,
+            "absolute_drift": -90.69683356480323,
+            "relative_drift_percent": -5.631156886476432
+          },
+          {
+            "split": "test",
+            "metric": "mean_centroid_distance",
+            "train_value": 0.9068831743827513,
+            "split_value": 1.0511764340834373,
+            "absolute_drift": 0.14429325970068596,
+            "relative_drift_percent": 15.910898313765252
+          },
+          {
+            "split": "test",
+            "metric": "median_centroid_distance",
+            "train_value": 0.8887731709198876,
+            "split_value": 1.0206574071607393,
+            "absolute_drift": 0.13188423624085166,
+            "relative_drift_percent": 14.838908346473866
+          },
+          {
+            "split": "test",
+            "metric": "std_centroid_distance",
+            "train_value": 0.3445436915726739,
+            "split_value": 0.3385309587297267,
+            "absolute_drift": -0.006012732842947177,
+            "relative_drift_percent": -1.745129279686412
+          },
+          {
+            "split": "full",
+            "metric": "silhouette_score",
+            "train_value": 0.4098633814755025,
+            "split_value": 0.3563964619726144,
+            "absolute_drift": -0.05346691950288812,
+            "relative_drift_percent": -13.045058895090348
+          },
+          {
+            "split": "full",
+            "metric": "davies_bouldin_score",
+            "train_value": 0.9732202542616495,
+            "split_value": 0.9121021433068595,
+            "absolute_drift": -0.06111811095479003,
+            "relative_drift_percent": -6.279987565729235
+          },
+          {
+            "split": "full",
+            "metric": "calinski_harabasz_score",
+            "train_value": 1610.625230183468,
+            "split_value": 2181.8821502410688,
+            "absolute_drift": 571.2569200576008,
+            "relative_drift_percent": 35.46802256366792
+          },
+          {
+            "split": "full",
+            "metric": "mean_centroid_distance",
+            "train_value": 0.9068831743827513,
+            "split_value": 1.144689418630916,
+            "absolute_drift": 0.23780624424816466,
+            "relative_drift_percent": 26.222368102707595
+          },
+          {
+            "split": "full",
+            "metric": "median_centroid_distance",
+            "train_value": 0.8887731709198876,
+            "split_value": 1.1372266445332053,
+            "absolute_drift": 0.2484534736133177,
+            "relative_drift_percent": 27.954654994385837
+          },
+          {
+            "split": "full",
+            "metric": "std_centroid_distance",
+            "train_value": 0.3445436915726739,
+            "split_value": 0.14247331128840324,
+            "absolute_drift": -0.20207038028427066,
+            "relative_drift_percent": -58.64869542725276
+          }
+        ],
+        "distribution_drift_summary": [
+          {
+            "split": "full",
+            "max_abs_percent_drift_from_train": 29.3891,
+            "mean_abs_percent_drift_from_train": 29.3891,
+            "high_drift_cluster_count": 2,
+            "medium_drift_cluster_count": 0,
+            "missing_cluster_count": 0
+          },
+          {
+            "split": "test",
+            "max_abs_percent_drift_from_train": 30.0095,
+            "mean_abs_percent_drift_from_train": 30.0095,
+            "high_drift_cluster_count": 2,
+            "medium_drift_cluster_count": 0,
+            "missing_cluster_count": 0
+          },
+          {
+            "split": "train",
+            "max_abs_percent_drift_from_train": 0.0,
+            "mean_abs_percent_drift_from_train": 0.0,
+            "high_drift_cluster_count": 0,
+            "medium_drift_cluster_count": 0,
+            "missing_cluster_count": 0
+          },
+          {
+            "split": "validation",
+            "max_abs_percent_drift_from_train": 4.5759,
+            "mean_abs_percent_drift_from_train": 4.5759,
+            "high_drift_cluster_count": 0,
+            "medium_drift_cluster_count": 0,
+            "missing_cluster_count": 0
+          }
+        ],
+        "phase14_warning": "Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.",
+        "csv_logs_saved": [
+          "phase14_internal_metrics_by_split.csv",
+          "phase14_metric_drift_from_train.csv",
+          "phase14_cluster_distribution_by_split.csv",
+          "phase14_cluster_distribution_pivot.csv",
+          "phase14_distribution_drift_from_train.csv",
+          "phase14_distribution_drift_summary.csv",
+          "phase14_stability_decision.csv",
+          "phase14_stability_summary.csv",
+          "phase14_quality_checks.csv"
+        ],
+        "plots_saved": [
+          "phase14_stability_internal_metrics_by_split.png",
+          "phase14_metric_drift_from_train.png",
+          "phase14_distribution_drift_from_train.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_21",
+      "hypothesis": "Hypothesis: Mỗi cluster sẽ có profile phân biệt rõ ràng trên demographics (Age, Income, Family_Size) và behavior (TotalSpent, TotalPurchases, Recency). Relative profile index (cluster_mean / global_mean) sẽ highlight cluster có đặc điểm riêng biệt. Personas gắn với keyword (Premium Shopper, Family Shopper…) sẽ match domain knowledge marketing.",
+      "conclusion": "Đã profile 2 clusters (2 personas, 2 marketing recommendations). Cluster lớn nhất chiếm 64.52%, cluster nhỏ nhất chiếm 35.48%. Có warning: Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.",
+      "result": {
+        "cluster_profile_count": 2,
+        "persona_count": 2,
+        "recommendation_count": 2,
+        "largest_cluster_percent": 64.5181,
+        "smallest_cluster_percent": 35.4819,
+        "observed_clusters": 2,
+        "feature_availability": [
+          {
+            "feature_group": "core_numeric",
+            "feature": "Age",
+            "available": true,
+            "missing_count": 0,
+            "missing_percent": 0.0
+          },
+          {
+            "feature_group": "core_numeric",
+            "feature": "Income",
+            "available": true,
+            "missing_count": 0,
+            "missing_percent": 0.0
+          },
+          {
+            "feature_group": "core_numeric",
+            "feature": "Income_Capped",
+            "available": true,
+            "missing_count": 76,
+            "missing_percent": 1.1554
+          },
+          {
+            "feature_group": "core_numeric",
+            "feature": "Recency",
+            "available": true,
+            "missing_count": 0,
+            "missing_percent": 0.0
+          },
+          {
+            "feature_group": "core_numeric",
+            "feature": "Customer_Tenure_Days",
+            "available": true,
+            "missing_count": 0,
+            "missing_percent": 0.0
+          }
+        ],
+        "personas": [],
+        "phase15_warning": "Phase 20 stability status: Needs Review. Review phase14_stability_decision_df.",
+        "csv_logs_saved": [
+          "phase15_cluster_profile.csv",
+          "phase15_relative_profile.csv",
+          "phase15_category_profile.csv",
+          "phase15_campaign_profile.csv",
+          "phase15_personas.csv",
+          "phase15_marketing_recommendations.csv",
+          "phase15_profiling_feature_availability.csv",
+          "phase15_quality_checks.csv"
+        ],
+        "plots_saved": [
+          "phase15_cluster_core_profile_bars.png",
+          "phase15_relative_profile_heatmap.png",
+          "phase15_standardized_cluster_profile_heatmap.png",
+          "phase15_category_profile_plot.png",
+          "phase15_campaign_profile_plot.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_22",
+      "hypothesis": "SHAP TreeExplainer se xac dinh duoc top features quyet dinh cluster assignment. Random Forest proxy se dat training accuracy cao (>0.9) vi cluster co the phan biet tot qua processed features. SHAP values giup interpret business logic cho moi cluster.",
+      "conclusion": "RF proxy dat training accuracy 0.9994. SHAP values giai thich duoc top features cho moi cluster (top 10/cluster).",
+      "result": {
+        "rf_train_accuracy": 0.9994,
+        "n_classes": 2,
+        "shap_sample_size": 800,
+        "top_features_table_first_20": [
+          {
+            "cluster": 0,
+            "rank": 1,
+            "feature_index": 0,
+            "feature_name": "feat_0",
+            "mean_abs_shap": 0.4647
+          },
+          {
+            "cluster": 0,
+            "rank": 2,
+            "feature_index": 2,
+            "feature_name": "feat_2",
+            "mean_abs_shap": 0.0367
+          },
+          {
+            "cluster": 0,
+            "rank": 3,
+            "feature_index": 1,
+            "feature_name": "feat_1",
+            "mean_abs_shap": 0.0093
+          },
+          {
+            "cluster": 1,
+            "rank": 1,
+            "feature_index": 0,
+            "feature_name": "feat_0",
+            "mean_abs_shap": 0.4647
+          },
+          {
+            "cluster": 1,
+            "rank": 2,
+            "feature_index": 2,
+            "feature_name": "feat_2",
+            "mean_abs_shap": 0.0367
+          },
+          {
+            "cluster": 1,
+            "rank": 3,
+            "feature_index": 1,
+            "feature_name": "feat_1",
+            "mean_abs_shap": 0.0093
+          }
+        ],
+        "plot_saved": "phase15_5_shap_cluster_importance.png"
+      }
+    },
+    {
+      "phase_id": "phase_23",
+      "hypothesis": "K-Means final model can be evaluated cleanly on test data without refitting. Internal and external test breakdown helps determine whether weak augmented-test metrics come from model quality or external-data distribution shift.",
+      "conclusion": "Phase 23 evaluated K-Means on internal, external, and augmented test sources. Augmented test: silhouette=0.2767, Davies-Bouldin=1.4380, Calinski-Harabasz=1519.93, Dunn=0.0040.",
+      "result": {
+        "summary": [
+          {
+            "model_name": "K-Means",
+            "evaluation_split": "augmented_test",
+            "fit_scope": "train_only",
+            "test_source": "test_raw after internal holdout plus external append",
+            "FINAL_K": 2,
+            "n_samples": 4562,
+            "n_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "inertia_wcss": 5563.701631705408,
+            "wcss_per_sample": 1.219575105590839,
+            "silhouette_score": 0.2766603888246397,
+            "davies_bouldin_score": 1.4379618098277054,
+            "calinski_harabasz_score": 1519.9283966186647,
+            "dunn_index": 0.004010314482214139,
+            "mean_centroid_distance": 1.0511764340834373,
+            "median_centroid_distance": 1.0206574071607393,
+            "std_centroid_distance": 0.3385309587297267,
+            "max_centroid_distance": 2.0292441451805305,
+            "negative_silhouette_percent": 12.319158263919332,
+            "balance_ratio": 0.3537091988130564,
+            "cluster_size_cv": 0.4774221832529592,
+            "smallest_cluster_percent": 26.1289,
+            "largest_cluster_percent": 73.8711
+          }
+        ],
+        "source_metric_summary": [
+          {
+            "model_name": "K-Means",
+            "evaluation_split": "internal_test",
+            "FINAL_K": 2,
+            "n_samples": 224,
+            "n_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "inertia_wcss": 305.3858161426692,
+            "wcss_per_sample": 1.363329536351202,
+            "silhouette_score": 0.4467595341585236,
+            "davies_bouldin_score": 0.6781584534389917,
+            "calinski_harabasz_score": 170.13622227648554,
+            "dunn_index": 0.009751818601833039,
+            "mean_centroid_distance": 1.1573494307226786,
+            "median_centroid_distance": 1.1678921514314866,
+            "std_centroid_distance": 0.1545051182229693,
+            "max_centroid_distance": 1.4805505265606873,
+            "negative_silhouette_percent": 12.053571428571429,
+            "balance_ratio": 0.2655367231638418,
+            "cluster_size_cv": 0.5803571428571429,
+            "smallest_cluster_percent": 20.9821,
+            "largest_cluster_percent": 79.0179
+          },
+          {
+            "model_name": "K-Means",
+            "evaluation_split": "external_test",
+            "FINAL_K": 2,
+            "n_samples": 4338,
+            "n_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "inertia_wcss": 5638.461126117572,
+            "wcss_per_sample": 1.2997835698749591,
+            "silhouette_score": 0.4610938861681521,
+            "davies_bouldin_score": 0.8831222215600433,
+            "calinski_harabasz_score": 1225.573323402895,
+            "dunn_index": 0.004642097930139206,
+            "mean_centroid_distance": 1.1325271124090721,
+            "median_centroid_distance": 1.1307235059153313,
+            "std_centroid_distance": 0.13101873733679625,
+            "max_centroid_distance": 1.950097229765814,
+            "negative_silhouette_percent": 0.4149377593360996,
+            "balance_ratio": 0.11545384417588068,
+            "cluster_size_cv": 0.792992162286768,
+            "smallest_cluster_percent": 10.3504,
+            "largest_cluster_percent": 89.6496
+          },
+          {
+            "model_name": "K-Means",
+            "evaluation_split": "augmented_test",
+            "FINAL_K": 2,
+            "n_samples": 4562,
+            "n_features": 3,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "inertia_wcss": 5563.701631705408,
+            "wcss_per_sample": 1.219575105590839,
+            "silhouette_score": 0.2766603888246397,
+            "davies_bouldin_score": 1.4379618098277054,
+            "calinski_harabasz_score": 1519.9283966186647,
+            "dunn_index": 0.004010314482214139,
+            "mean_centroid_distance": 1.0511764340834373,
+            "median_centroid_distance": 1.0206574071607393,
+            "std_centroid_distance": 0.3385309587297267,
+            "max_centroid_distance": 2.0292441451805305,
+            "negative_silhouette_percent": 12.319158263919332,
+            "balance_ratio": 0.3537091988130564,
+            "cluster_size_cv": 0.4774221832529592,
+            "smallest_cluster_percent": 26.1289,
+            "largest_cluster_percent": 73.8711
+          }
+        ],
+        "cluster_balance": [
+          {
+            "model_name": "K-Means",
+            "evaluation_split": "augmented_test",
+            "FINAL_K": 2,
+            "n_samples": 4562,
+            "observed_clusters": 2,
+            "missing_cluster_count": 0,
+            "min_cluster_size": 1192,
+            "max_cluster_size": 3370,
+            "smallest_cluster_percent": 26.1289,
+            "largest_cluster_percent": 73.8711,
+            "balance_ratio": 0.3537091988130564,
+            "cluster_size_cv": 0.4774221832529592
+          }
+        ],
+        "cluster_distribution": [
+          {
+            "split": "test",
+            "cluster": 0,
+            "Cluster_Label": "Cluster 0",
+            "customers": 1192,
+            "percent": 26.1289,
+            "is_missing_cluster": false
+          },
+          {
+            "split": "test",
+            "cluster": 1,
+            "Cluster_Label": "Cluster 1",
+            "customers": 3370,
+            "percent": 73.8711,
+            "is_missing_cluster": false
+          }
+        ],
+        "csv_logs_saved": [
+          "phase25_kmeans_test_quality_checks.csv",
+          "phase25_kmeans_test_summary.csv",
+          "phase25_kmeans_test_metric_details.csv",
+          "phase25_test_source_metric_summary.csv",
+          "phase25_test_source_cluster_distribution.csv",
+          "phase25_kmeans_test_cluster_balance.csv",
+          "phase25_kmeans_test_cluster_distribution.csv",
+          "phase25_kmeans_test_per_cluster_silhouette_wcss.csv",
+          "phase25_kmeans_test_distribution_drift.csv",
+          "phase25_optional_label_metric_status.csv",
+          "phase25_kmeans_test_predictions.csv",
+          "phase25_kmeans_test_dunn_detail.csv"
+        ],
+        "plots_saved": [
+          "phase25_kmeans_test_metric_summary.png",
+          "phase25_test_source_metric_breakdown.png",
+          "phase25_kmeans_test_pca_projection.png",
+          "phase25_kmeans_test_cluster_distribution.png",
+          "phase25_kmeans_test_silhouette_by_cluster.png",
+          "phase25_kmeans_test_centroid_distance_wcss.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_24",
+      "hypothesis": "Hypothesis: the final project scope uses K-Means as the only operational clustering model. Phase 24 therefore confirms the selected K-Means model, its split metrics, readiness score, and downstream persona/recommendation readiness.",
+      "conclusion": "K-Means is confirmed as the final operational clustering model with FINAL_K=2. Validation silhouette=0.3688, test silhouette=0.2767, test Davies-Bouldin=1.4380, decision_score=0.9707.",
+      "result": {
+        "selected_final_model_name": "K-Means",
+        "decision_score": 0.9707418397626112,
+        "model_summary": [
+          {
+            "model_name": "K-Means",
+            "model_role": "Final operational segmentation model",
+            "algorithm_type": "Centroid-based clustering",
+            "fit_scope": "Train only",
+            "prediction_support": "Native predict for validation, test, full, and future customers",
+            "observed_clusters": 2,
+            "target_cluster_count": 2,
+            "validation_silhouette_score": 0.3687845964820498,
+            "test_silhouette_score": 0.2766603888246397,
+            "validation_davies_bouldin_score": 1.0844535781414504,
+            "test_davies_bouldin_score": 1.4379618098277054,
+            "validation_calinski_harabasz_score": 158.1261347116272,
+            "test_calinski_harabasz_score": 1519.9283966186647,
+            "test_dunn_index": 0.004010314482214139,
+            "test_inertia_wcss": 5563.701631705408,
+            "test_wcss_per_sample": 1.219575105590839,
+            "test_negative_silhouette_percent": 12.319158263919332,
+            "test_balance_ratio": 0.3537091988130564,
+            "test_cluster_size_cv": 0.4774221832529592,
+            "test_smallest_cluster_percent": 26.1289,
+            "test_largest_cluster_percent": 73.8711,
+            "business_interpretability": "High",
+            "profiling_readiness": "High",
+            "production_readiness": "High",
+            "main_limitation": "Spherical-cluster assumption and sensitivity to feature scaling."
+          }
+        ],
+        "final_decision": [
+          {
+            "decision_item": "Selected final model",
+            "value": "K-Means",
+            "reason": "The project now uses K-Means as the only operational clustering model."
+          },
+          {
+            "decision_item": "External model comparison",
+            "value": "Not used",
+            "reason": "External clustering model evaluation was removed per project scope."
+          },
+          {
+            "decision_item": "FINAL_K",
+            "value": 2,
+            "reason": "Carried from the K search and final K selection phases."
+          },
+          {
+            "decision_item": "Test silhouette",
+            "value": 0.27666,
+            "reason": "Primary holdout metric from the final K-Means model."
+          },
+          {
+            "decision_item": "Test Davies-Bouldin",
+            "value": 1.437962,
+            "reason": "Lower is better; evaluated on the final augmented test set."
+          },
+          {
+            "decision_item": "Decision score",
+            "value": 0.970742,
+            "reason": "K-Means-only readiness score from metric availability, test signal, balance, and interpretability."
+          }
+        ],
+        "csv_logs_saved": [
+          "phase17_kmeans_final_model_summary.csv",
+          "phase17_kmeans_decision_matrix.csv",
+          "phase17_kmeans_decision_score.csv",
+          "phase17_kmeans_final_decision.csv",
+          "phase17_kmeans_quality_checks.csv",
+          "phase17_kmeans_run_summary.json"
+        ],
+        "plots_saved": [
+          "phase17_kmeans_final_split_metrics.png",
+          "phase17_kmeans_final_decision_score.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_25",
+      "hypothesis": "Hypothesis: Tất cả artifacts (model, scaler, encoder, clustered results, persona, recommendation, profile, decision) được đóng gói thành 1 final package .joblib. Model card .md giúp người vận hành/audit hiểu model nhanh. ZIP export cuối cùng chứa tất cả — reproducible end-to-end chỉ từ 1 file ZIP.",
+      "conclusion": "Final package đã đóng gói vào ZIP: `/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_customer_clustering_final_export.zip`. Model card: `/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/MODEL_CARD.md`. Tổng 36 files, 8.88 MB.",
+      "result": {
+        "export_directory": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export",
+        "final_model_package_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_package.joblib",
+        "lightweight_model_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_kmeans_model.joblib",
+        "metadata_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/phase18_final_metadata.json",
+        "model_card_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/MODEL_CARD.md",
+        "zip_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_customer_clustering_final_export.zip",
+        "exported_file_count": 36,
+        "total_export_size_mb": 8.882303,
+        "csv_logs_saved_in_reports_dir": [
+          "phase18_file_manifest.csv",
+          "phase18_export_summary.csv",
+          "phase18_key_outputs.csv",
+          "phase18_reproducibility.csv",
+          "phase18_quality_checks.csv"
+        ],
+        "zip_contains": [
+          "models/customer_clustering_final_package.joblib",
+          "models/customer_clustering_final_kmeans_model.joblib",
+          "tables/ (clustered_results, profiles, personas, recommendations, decisions)",
+          "reports/MODEL_CARD.md, phase18_final_metadata.json",
+          "figures/ (9 PNG từ PLOT_DIR)"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_26",
+      "hypothesis": "Hypothesis: Toàn bộ pipeline K-Means-only đã chạy end-to-end thành công. Customer Clustering pipeline có thể reproducible từ dữ liệu đầu vào đến final artifacts. Final model đã được đóng gói, persona + recommendation đã sẵn sàng cho marketing team.",
+      "conclusion": "Pipeline hoàn tất từ Phase 1 -> Phase 26. Final model = K-Means với K=2. Đã có 2 personas và 2 marketing recommendations. Tất cả phase logs được ghi tại `output/logs/phase_logs/`.",
+      "result": {
+        "selected_model_name": "K-Means",
+        "decision_mode": "K-Means only",
+        "final_k": 2,
+        "persona_count": 2,
+        "recommendation_count": 2,
+        "executive_summary_rows": 8,
+        "phase_logs_saved_in": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase_logs",
+        "markdown_report_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase19_final_report/customer_clustering_final_summary_report.md",
+        "html_report_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase19_final_report/customer_clustering_final_summary_report.html",
+        "warning_count": 1
+      }
+    },
+    {
+      "phase_id": "phase_27",
+      "hypothesis": "Hypothesis: Tất cả artifacts (model, scaler, encoder, clustered results, persona, recommendation, profile, decision) được đóng gói thành 1 final package .joblib. Model card .md giúp người vận hành/audit hiểu model nhanh. ZIP export cuối cùng chứa tất cả — reproducible end-to-end chỉ từ 1 file ZIP.",
+      "conclusion": "Final package đã đóng gói vào ZIP: `/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_customer_clustering_final_export.zip`. Model card: `/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/MODEL_CARD.md`. Tổng 36 files, 8.80 MB.",
+      "result": {
+        "export_directory": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export",
+        "final_model_package_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_package.joblib",
+        "lightweight_model_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_kmeans_model.joblib",
+        "metadata_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/phase18_final_metadata.json",
+        "model_card_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/MODEL_CARD.md",
+        "zip_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_customer_clustering_final_export.zip",
+        "exported_file_count": 36,
+        "total_export_size_mb": 8.799352,
+        "csv_logs_saved_in_reports_dir": [
+          "phase18_file_manifest.csv",
+          "phase18_export_summary.csv",
+          "phase18_key_outputs.csv",
+          "phase18_reproducibility.csv",
+          "phase18_quality_checks.csv"
+        ],
+        "zip_contains": [
+          "models/customer_clustering_final_package.joblib",
+          "models/customer_clustering_final_kmeans_model.joblib",
+          "tables/ (clustered_results, profiles, personas, recommendations, decisions)",
+          "reports/MODEL_CARD.md, phase18_final_metadata.json",
+          "figures/ (9 PNG từ PLOT_DIR)"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_28",
+      "hypothesis": "Hypothesis: Toàn bộ pipeline K-Means-only đã chạy end-to-end thành công. Customer Clustering pipeline có thể reproducible từ dữ liệu đầu vào đến final artifacts. Final model đã được đóng gói, persona + recommendation đã sẵn sàng cho marketing team.",
+      "conclusion": "Pipeline hoàn tất từ Phase 1 -> Phase 28. Final model = K-Means với K=2. Đã có 2 personas và 2 marketing recommendations. Tất cả phase logs được ghi tại `output/logs/phase_logs/`.",
+      "result": {
+        "selected_model_name": "K-Means",
+        "decision_mode": "K-Means only",
+        "final_k": 2,
+        "persona_count": 2,
+        "recommendation_count": 2,
+        "executive_summary_rows": 8,
+        "phase_logs_saved_in": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/logs/phase_logs",
+        "markdown_report_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase19_final_report/customer_clustering_final_summary_report.md",
+        "html_report_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase19_final_report/customer_clustering_final_summary_report.html",
+        "warning_count": 1
+      }
+    },
+    {
+      "phase_id": "phase_29",
+      "hypothesis": "Hypothesis: final K-Means segmentation can be reused for future raw customer rows by applying the exact train-fitted feature engineering, preprocessing, optional PCA, and final K-Means model without refitting.",
+      "conclusion": "Phase 29 created a reusable inference helper for scoring new raw customer rows. The helper returns Cluster, Cluster_Label, distance diagnostics, persona, strategy, message, KPI, and activation channel when available.",
+      "result": {
+        "quality_checks": [
+          {
+            "check": "Phase 28 completed before Phase 29",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Feature engineer is fitted",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Phase 8 preprocessor is fitted",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "PCA transform available when selected by Phase 8",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Final K-Means model is fitted",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Demo inference row count preserved",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Demo inference produced valid clusters",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Demo model matrix matches processed feature count",
+            "value": true,
+            "critical": true
+          },
+          {
+            "check": "Persona lookup attached",
+            "value": true,
+            "critical": false
+          },
+          {
+            "check": "Phase 29 does not refit feature engineer, preprocessor, PCA, or K-Means",
+            "value": true,
+            "critical": true
+          }
+        ],
+        "confidence_summary": [
+          {
+            "metric": "n_scored_rows",
+            "value": 12.0,
+            "interpretation": "Number of raw rows scored by the inference helper."
+          },
+          {
+            "metric": "observed_clusters",
+            "value": 2.0,
+            "interpretation": "Number of clusters present in this inference batch."
+          },
+          {
+            "metric": "mean_centroid_distance",
+            "value": 1.2618786316957238,
+            "interpretation": "Lower usually means closer to assigned centroid."
+          },
+          {
+            "metric": "median_centroid_distance",
+            "value": 1.327222656672844,
+            "interpretation": "Typical distance from assigned centroid."
+          },
+          {
+            "metric": "mean_confidence_proxy",
+            "value": 0.20566111049688915,
+            "interpretation": "Margin between nearest and second-nearest centroid, scaled by second-nearest distance; higher is clearer assignment."
+          },
+          {
+            "metric": "min_confidence_proxy",
+            "value": 0.01999411971590434,
+            "interpretation": "Lowest assignment confidence in the demo batch."
+          }
+        ],
+        "demo_distribution": [
+          {
+            "Cluster": 0,
+            "Cluster_Label": "Cluster 0",
+            "customers": 6,
+            "percent": 50.0
+          },
+          {
+            "Cluster": 1,
+            "Cluster_Label": "Cluster 1",
+            "customers": 6,
+            "percent": 50.0
+          }
+        ],
+        "logs_saved": [
+          "phase29_inference_schema_contract.csv",
+          "phase29_inference_quality_checks.csv",
+          "phase29_sample_inference_predictions.csv",
+          "phase29_sample_inference_distribution.csv",
+          "phase29_sample_inference_confidence_summary.csv"
+        ],
+        "usage_doc": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase29_inference_usage.md"
+      }
+    },
+    {
+      "phase_id": "phase_2",
+      "hypothesis": "Chia dataset 80% train / 10% validation / 10% test với random_state=42 sẽ tạo ra 3 tập tách rời (disjoint) và bao phủ toàn bộ dữ liệu gốc. ID khách hàng phải giữ unique trong từng split, không leak thông tin giữa train và val/test.",
+      "conclusion": "Dataset đã được chia thành 3 tập KHÔNG overlap: train=1792 rows (80.0%), validation=224 rows (10.0%), test=224 rows (10.0%). Tổng 3 split bao phủ đủ 2240 rows gốc, ID unique được giữ trong từng tập.",
+      "result": {
+        "train_rows": 1792,
+        "validation_rows": 224,
+        "test_rows": 224,
+        "total_rows": 2240,
+        "train_ratio_percent": "80.00%",
+        "validation_ratio_percent": "10.00%",
+        "test_ratio_percent": "10.00%"
+      }
+    },
+    {
+      "phase_id": "phase_3",
+      "hypothesis": "Sau khi chia split, tập train phải đủ 29 cột như kỳ vọng (Xem `EXPECTED_COLUMNS`). Missing chủ yếu nằm ở `Income` (~1% hoặc ít hơn). Các cột categorical như `Education` và `Marital_Status` phải có một số giá trị unique hợp lý để có thể group/group sau.",
+      "conclusion": "Tập train có 1792 rows × 29 cột. Tất cả quality checks đều pass (critical_ok = True). Cột income còn missing và sẽ được xử lý ở Phase 5 (feature engineering).",
+      "result": {
+        "train_overview": {
+          "rows": 1792,
+          "columns": 29,
+          "duplicate_rows": 0,
+          "duplicate_ids": 0,
+          "missing_cells": 19
+        },
+        "top_missing_columns": [
+          {
+            "column": "Income",
+            "missing_count": 19
+          },
+          {
+            "column": "MntMeatProducts",
+            "missing_count": 0
+          },
+          {
+            "column": "Z_CostContact",
+            "missing_count": 0
+          }
+        ],
+        "numeric_summary_rows": 26,
+        "categorical_summary_rows": 3,
+        "critical_quality_ok": true,
+        "failed_quality_check_count": 0
+      }
+    },
+    {
+      "phase_id": "phase_4",
+      "hypothesis": "Hypothesis: Income phân phối lệch phải (right-skew), một số khách hàng outliers. Year_Birth có một số giá trị rất cũ. Recency nhị phân (2 nhóm: mua gần đây vs lâu chưa mua). Spending mạnh tập trung ở Wines/MeatProducts. Correlation giữa MntWines, MntMeatProducts và TotalSpent sẽ rất cao (~0.7+).",
+      "conclusion": "EDA xác nhận dữ liệu marketing có Income phân phối lệch phải với outliers. Khách hàng chủ yếu sinh từ 1950–1990 (có vài outlier năm sinh rất cũ). Recency tương đối phân bố đều trong khoảng 0–99 ngày. Wines + MeatProducts chiếm phần lớn tổng chi tiêu. Campaign Response rate rất thấp (~1.5–2%).",
+      "result": {
+        "income_stats": {
+          "missing": 19,
+          "outliers_above_iqr_upper_fence": 7,
+          "min": 1730.0,
+          "max": 666666.0,
+          "mean": 51963.62210941906,
+          "median": 50965.0
+        },
+        "birth_year_stats": {
+          "min": 1899,
+          "max": 1996,
+          "mean": 1968.96,
+          "median": 1970.0
+        },
+        "recency_stats": {
+          "min": 0,
+          "max": 99,
+          "mean_days": 48.43,
+          "median_days": 49.0
+        },
+        "spending_category_top": [
+          {
+            "spending_feature": "MntWines",
+            "share_of_total_spent_percent": 49.43
+          },
+          {
+            "spending_feature": "MntMeatProducts",
+            "share_of_total_spent_percent": 28.0
+          },
+          {
+            "spending_feature": "MntGoldProds",
+            "share_of_total_spent_percent": 7.32
+          }
+        ],
+        "campaign_positive_rates": {
+          "AcceptedCmp1": 6.42,
+          "AcceptedCmp2": 1.17,
+          "AcceptedCmp3": 7.53,
+          "AcceptedCmp4": 6.98,
+          "AcceptedCmp5": 7.48,
+          "Response": 14.79
+        },
+        "plots_saved": [
+          "phase4_income_birth_recency_distribution.png",
+          "phase4_spending_category_totals.png",
+          "phase4_purchase_channel_totals.png",
+          "phase4_education_marital_distribution.png",
+          "phase4_campaign_response_rates.png",
+          "phase4_raw_feature_correlation_heatmap.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_5",
+      "hypothesis": "MarketingFeatureEngineer sẽ làm sạch + tạo 30+ feature mới. Outliers Income được đánh dấu bằng cờ Income_Outlier (KHÔNG cap tại Phase 5) — xử lý outlier sẽ được thực hiện ở Phase 5.5 bằng L1/L2 Elastic Net regularization. Tuổi phi lý (nhỏ hơn 18 hoặc lớn hơn 100) sẽ thành NaN. Education/Marital sẽ được gom nhóm (5 → 3 nhãn cho Education, 8 → 4 nhãn cho Marital). Sau khi engineering, 3 split phải có row count không đổi (chỉ transform).",
+      "conclusion": "Tất cả cleaning rules đã fit trên TRAIN, sau đó apply đồng nhất cho train/val/test. IQR cận trên Income = 118059.0 (sẽ clip outlier). Các age invalid (ngoài 18–100) đã thành NaN, sẽ được impute ở Phase 7. Engineered features (TotalSpent, TotalPurchases, Family_Size, ratios…) tạo sẵn để Phase 6 chọn bộ feature cho clustering.",
+      "result": {
+        "cleaning_rules": [
+          "reference_date = 2014-06-29",
+          "reference_year = 2014",
+          "age_valid_range = [18, 100]",
+          "income_lower_cap = 0.0",
+          "income_upper_cap = 118059.0"
+        ],
+        "missing_stats_after_fe": {
+          "train_age_missing": 1,
+          "val_age_missing": 1,
+          "test_age_missing": 1,
+          "train_income_missing_after_cap": 19,
+          "val_income_missing_after_cap": 2,
+          "test_income_missing_after_cap": 3
+        },
+        "mean_by_split": {
+          "train_mean_age": 45.0056,
+          "train_mean_income": 51521.4191,
+          "train_mean_total_spent": 597.014
+        },
+        "critical_quality_ok": true
+      }
+    },
+    {
+      "phase_id": "phase_6",
+      "hypothesis": "Hypothesis: Chọn 4 numeric clustering features làm input cho K-Means. Tất cả features được chọn từ Phase 4 heatmap ranking và Phase 5 feature engineering. Cần loại bỏ: ID (identifier), raw date, raw duplicate, target-leakage (Response, Complain), constant fields (Z_CostContact, Z_Revenue).",
+      "conclusion": "Đã chốt 4 numeric features cho mô hình. Tất cả quality checks pass. Phase 7 sẽ preprocess numeric-only input.",
+      "result": {
+        "feature_role_summary": [
+          {
+            "group": "Numeric clustering features",
+            "count": 4
+          },
+          {
+            "group": "Categorical clustering features",
+            "count": 0
+          },
+          {
+            "group": "Profiling/report features",
+            "count": 50
+          },
+          {
+            "group": "Excluded/reference features",
+            "count": 22
+          }
+        ],
+        "feature_matrix_shape": {
+          "train": [
+            1792,
+            4
+          ],
+          "validation": [
+            224,
+            4
+          ],
+          "test": [
+            224,
+            4
+          ],
+          "full": [
+            2240,
+            4
+          ]
+        },
+        "missing_values_in_clustering_features": {
+          "Age": 3,
+          "Income": 24,
+          "NumWebVisitsMonth": 0,
+          "Recency": 0
+        },
+        "critical_quality_ok": true
+      }
+    },
+    {
+      "phase_id": "phase_7",
+      "hypothesis": "Hypothesis: `ColumnTransformer` gồm numeric pipeline (median-imputer + StandardScaler) và categorical pipeline khi Phase 6 có categorical features. Khi fit trên TRAIN sẽ cho 4 ma trận (train/val/test/full) KHÔNG còn NaN/inf, có cùng số cột, và feature names khớp với shape. Mean ≈ 0, Std ≈ 1 cho numeric features sau khi scale.",
+      "conclusion": "Pipeline xử lý OK. Ma trận sau preprocess có 4 cột, 1792 rows (train). Không có NaN/inf còn lại. Preprocessor object được lưu lại trong globals() để Phase 12 tái sử dụng cho inference.",
+      "result": {
+        "processed_matrix_shape": {
+          "X_train_processed": [
+            1792,
+            4
+          ],
+          "X_val_processed": [
+            224,
+            4
+          ],
+          "X_test_processed": [
+            224,
+            4
+          ],
+          "X_full_processed": [
+            2240,
+            4
+          ]
+        },
+        "missing_after_preprocessing": {
+          "train": 0,
+          "val": 0,
+          "test": 0,
+          "full": 0
+        },
+        "inf_after_preprocessing": {
+          "train": 0,
+          "val": 0,
+          "test": 0,
+          "full": 0
+        },
+        "feature_count_after_preprocessing": 4,
+        "critical_quality_ok": true,
+        "plots_saved": [
+          "phase7_preprocessing_pipeline_summary.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_8_5",
+      "hypothesis": "FINAL_KMeans (k-means++, n_init=50) sẽ vượt trội so với 3 baselines: Random_Assignment, Single_Cluster (K=1), KMeans_random_init_nInit1. Nếu không vượt, kết quả clustering không có ý nghĩa.",
+      "conclusion": "FINAL_KMeans silhouette = 0.233 (Random = -0.014, High-variance = 0.231). FINAL_KMeans vượt baselines → model có ý nghĩa thật.",
+      "result": {
+        "metrics_table": [
+          {
+            "baseline": "Random_Assignment",
+            "n_clusters": 4,
+            "silhouette": -0.0136,
+            "davies_bouldin": 54.5475,
+            "calinski_harabasz": 1.0417,
+            "inertia": 3589.62
+          },
+          {
+            "baseline": "Single_Cluster_K1",
+            "n_clusters": 1,
+            "silhouette": NaN,
+            "davies_bouldin": NaN,
+            "calinski_harabasz": NaN,
+            "inertia": NaN
+          },
+          {
+            "baseline": "KMeans_RandomInit_nInit1",
+            "n_clusters": 4,
+            "silhouette": 0.2308,
+            "davies_bouldin": 1.369,
+            "calinski_harabasz": 588.3825,
+            "inertia": 3589.62
+          },
+          {
+            "baseline": "FINAL_KMeans",
+            "n_clusters": 4,
+            "silhouette": 0.2331,
+            "davies_bouldin": 1.4037,
+            "calinski_harabasz": 594.1707,
+            "inertia": 3589.62
+          }
+        ],
+        "final_silhouette": 0.2331,
+        "final_davies_bouldin": 1.4037,
+        "random_silhouette": -0.0136,
+        "high_variance_silhouette": 0.2308,
+        "single_cluster_silhouette": null,
+        "plot_saved": "phase8_5_baseline_comparison.png"
+      }
+    },
+    {
+      "phase_id": "phase_8",
+      "hypothesis": "Hypothesis: 2D-PCA sẽ giải thích được ~20–35% variance tổng, đủ để visualize phân bố feature space. Val/Test sẽ transform bằng PCA đã fit trên train (không refit). PC1 có thể tương quan mạnh với TotalSpent / Income (spending axis); PC2 tương quan với Recency / Tenure (recency axis).",
+      "conclusion": "PCA 2D giai thich 111.48% variance. tSNE visualize nonlinear manifold. Curse-of-dim: 4 components capture 95% variance. Verdict: LOW RISK - features << samples -> K-Means co the chay truc tiep tren full dim.",
+      "result": {
+        "pca_explained_variance": {
+          "PC1": {
+            "explained_variance": 1.7305935105755699,
+            "explained_variance_percent": 43.2407
+          },
+          "PC2": {
+            "explained_variance": 1.0005816720355063,
+            "explained_variance_percent": 25.0006
+          },
+          "cumulative_percent": 111.482
+        },
+        "top_pc1_loadings_features": [
+          "numeric__Income",
+          "numeric__NumWebVisitsMonth",
+          "numeric__Age",
+          "numeric__Recency"
+        ],
+        "top_pc2_loadings_features": [
+          "numeric__Recency",
+          "numeric__Age",
+          "numeric__Income",
+          "numeric__NumWebVisitsMonth"
+        ],
+        "pca_coordinate_summary": {
+          "train_pc1_mean": -0.0,
+          "train_pc2_mean": 0.0,
+          "val_pc1_mean": -0.025206,
+          "test_pc1_mean": -0.093997
+        },
+        "quality_checks_pass": true,
+        "plots_saved": [
+          "phase8_pca_feature_space_diagnostics.png",
+          "phase8_numeric_clustering_feature_correlation_heatmap.png",
+          "phase8_train_validation_test_pca_projection.png",
+          "phase8_tsne_2d_projection.png",
+          "phase8_curse_of_dimensionality.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_9_5",
+      "hypothesis": "K đã chọn ở Phase 10 (FINAL_K) sẽ cân bằng giữa bias (silhouette) và variance (cluster size imbalance). Bias proxy: silhouette gap < 0.05. Variance proxy: cluster size CV < 0.5, không có cluster nào < 5% tổng samples.",
+      "conclusion": "K=2 có silhouette=0.2705 (gap=0.0000), cluster size CV=0.0982, tiny=0, huge=1. Verdict: BALANCED — K tối ưu, không có dấu hiệu bias hay variance cao.",
+      "result": {
+        "diagnostics_table": [
+          {
+            "k": 2,
+            "silhouette": 0.2705,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 1,
+            "cluster_size_min": 808,
+            "cluster_size_max": 984,
+            "cluster_size_std": 88.0,
+            "cluster_size_cv": 0.0982,
+            "is_final_k": true
+          },
+          {
+            "k": 3,
+            "silhouette": 0.2322,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 578,
+            "cluster_size_max": 634,
+            "cluster_size_std": 25.94,
+            "cluster_size_cv": 0.0434,
+            "is_final_k": false
+          },
+          {
+            "k": 4,
+            "silhouette": 0.2331,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 375,
+            "cluster_size_max": 498,
+            "cluster_size_std": 45.15,
+            "cluster_size_cv": 0.1008,
+            "is_final_k": false
+          },
+          {
+            "k": 5,
+            "silhouette": 0.2358,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 265,
+            "cluster_size_max": 429,
+            "cluster_size_std": 64.86,
+            "cluster_size_cv": 0.181,
+            "is_final_k": false
+          },
+          {
+            "k": 6,
+            "silhouette": 0.2364,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 243,
+            "cluster_size_max": 392,
+            "cluster_size_std": 56.01,
+            "cluster_size_cv": 0.1875,
+            "is_final_k": false
+          },
+          {
+            "k": 7,
+            "silhouette": 0.2321,
+            "n_tiny_clusters": 0,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 197,
+            "cluster_size_max": 382,
+            "cluster_size_std": 60.73,
+            "cluster_size_cv": 0.2372,
+            "is_final_k": false
+          },
+          {
+            "k": 8,
+            "silhouette": 0.235,
+            "n_tiny_clusters": 1,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 8,
+            "cluster_size_max": 373,
+            "cluster_size_std": 98.09,
+            "cluster_size_cv": 0.4379,
+            "is_final_k": false
+          },
+          {
+            "k": 9,
+            "silhouette": 0.2236,
+            "n_tiny_clusters": 1,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 8,
+            "cluster_size_max": 359,
+            "cluster_size_std": 94.59,
+            "cluster_size_cv": 0.4751,
+            "is_final_k": false
+          },
+          {
+            "k": 10,
+            "silhouette": 0.2275,
+            "n_tiny_clusters": 1,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 8,
+            "cluster_size_max": 349,
+            "cluster_size_std": 82.17,
+            "cluster_size_cv": 0.4586,
+            "is_final_k": false
+          },
+          {
+            "k": 11,
+            "silhouette": 0.2119,
+            "n_tiny_clusters": 1,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 8,
+            "cluster_size_max": 241,
+            "cluster_size_std": 59.22,
+            "cluster_size_cv": 0.3635,
+            "is_final_k": false
+          },
+          {
+            "k": 12,
+            "silhouette": 0.2201,
+            "n_tiny_clusters": 1,
+            "n_huge_clusters": 0,
+            "cluster_size_min": 8,
+            "cluster_size_max": 224,
+            "cluster_size_std": 54.42,
+            "cluster_size_cv": 0.3644,
+            "is_final_k": false
+          }
+        ],
+        "final_silhouette": 0.2705,
+        "silhouette_max": 0.2705,
+        "silhouette_gap": 0.0,
+        "final_cluster_size_cv": 0.0982,
+        "final_n_tiny_clusters": 0,
+        "final_n_huge_clusters": 1,
+        "verdict": "BALANCED — K tối ưu, không có dấu hiệu bias hay variance cao.",
+        "plot_saved": "phase9_5_bias_variance_diagnostics.png"
+      }
+    },
+    {
+      "phase_id": "phase_9_6",
+      "hypothesis": "FINAL_K=2 sẽ cho ARI >= 0.7 trên 10 subsamples 80%. ARI cao = clustering ổn định, có thể dùng operational. ARI thấp = clustering chỉ là artifact của sample cụ thể.",
+      "conclusion": "Mean ARI = 0.9857 (±0.0092). Verdict: EXCELLENT — clustering rất ổn định qua các subsamples.",
+      "result": {
+        "mean_ari": 0.9857,
+        "std_ari": 0.0092,
+        "min_ari": 0.9618,
+        "max_ari": 1.0,
+        "n_valid_pairs": 45,
+        "stability_verdict": "EXCELLENT — clustering rất ổn định qua các subsamples.",
+        "plot_saved": "phase9_6_subsample_cv_ari.png"
+      }
+    },
+    {
+      "phase_id": "phase_9_7",
+      "hypothesis": "FINAL_K=2 cho silhouette ổn định (CI hẹp) và khác biệt có ý nghĩa thống kê so với K±1. Nếu CI rộng hoặc permutation test p > 0.05, cần xem xét.",
+      "conclusion": "Silhouette 95% CI: [0.2600, 0.2828]. Permutation tests: 1 comparisons run.",
+      "result": {
+        "bootstrap": {
+          "silhouette_mean": 0.2714,
+          "silhouette_std": 0.0058,
+          "ci_95_low": 0.26,
+          "ci_95_high": 0.2828,
+          "n_valid_resamples": 1000
+        },
+        "permutation_tests": [
+          {
+            "comparison": "K=2 vs K=3",
+            "obs_silhouette_diff": 0.0383,
+            "p_value": 0.0,
+            "alpha": 0.05,
+            "verdict": "SIGNIFICANT"
+          }
+        ],
+        "plot_saved": "phase9_7_statistical_significance.png"
+      }
+    },
+    {
+      "phase_id": "phase_9",
+      "hypothesis": "Hypothesis: Với K ∈ [2..12], K-Means (k-means++, n_init=50, lloyd) sẽ cho inertia giảm đều đặn (elbow curve). Có 1+ giá trị K mà inertia_drop_percent giảm mạnh (elbow). Silhouette peak sẽ nằm trong [2..12]. Không có empty cluster nào (vì n_init=10 dùng k-means++).",
+      "conclusion": "K-Means search đã chạy 11 giá trị K (2–12). K tốt nhất theo silhouette = 2, theo Davies-Bouldin = 8, theo Calinski-Harabasz = 2, theo combined rank = 2. Tất cả K đều converge, không empty cluster. Phase 10 sẽ dùng combined rank + business rule để chọn FINAL_K.",
+      "result": {
+        "best_silhouette_k": 2,
+        "best_davies_bouldin_k": 8,
+        "best_calinski_harabasz_k": 2,
+        "best_combined_rank_k": 2,
+        "best_silhouette_score": 0.2705122852770382,
+        "best_combined_rank_score": 15.0,
+        "no_empty_clusters": true,
+        "csv_logs_saved": [
+          "phase9_kmeans_k_search_results.csv",
+          "phase9_cluster_distribution_by_k.csv",
+          "phase9_k_search_config.csv"
+        ],
+        "plots_saved": [
+          "phase9_kmeans_k_search_metrics.png",
+          "phase9_kmeans_runtime_iterations.png",
+          "phase9_cluster_size_percent_across_k.png",
+          "phase9_all_k_pca_projection_grid.png"
+        ]
+      }
+    },
+    {
+      "phase_id": "phase_TEST_FIX",
+      "hypothesis": "Test",
+      "conclusion": "OK",
+      "result": {}
+    }
+  ]
+}

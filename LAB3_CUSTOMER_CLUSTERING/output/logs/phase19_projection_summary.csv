@@ -1,0 +1,6 @@
+k,observed_clusters,min_cluster_size,max_cluster_size,min_cluster_percent,max_cluster_percent,is_selected_final_k,visual_interpretation
+2,2,786,1006,43.8616,56.1384,True,Selected solution
+3,3,472,712,26.3393,39.7321,False,Higher K comparison
+4,4,298,674,16.6295,37.6116,False,Higher K comparison
+5,5,270,448,15.067,25.0,False,Higher K comparison
+12,12,88,227,4.9107,12.6674,False,Higher K comparison

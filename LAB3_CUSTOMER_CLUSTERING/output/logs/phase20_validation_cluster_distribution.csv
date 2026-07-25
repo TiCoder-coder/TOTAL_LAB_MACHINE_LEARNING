@@ -1,0 +1,3 @@
+Split,Cluster,customers,mean_centroid_distance,median_centroid_distance,percent,Cluster_Label
+validation,0,136,0.9553964917956012,0.9593414868851019,60.7143,Cluster 0
+validation,1,88,0.9098228700423173,0.9245869404909448,39.2857,Cluster 1

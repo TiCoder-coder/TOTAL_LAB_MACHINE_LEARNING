@@ -1,0 +1,12 @@
+check,value,critical
+Phase 18 completed before Phase 23,True,True
+Phase 22 completed before Phase 23,True,True
+Final K-Means model is fitted,True,True
+Test labels match augmented test rows,True,True
+Metrics are evaluated on test only,True,True
+Train is not refit in Phase 23,True,True
+"Silhouette, Davies-Bouldin, and Calinski-Harabasz are finite",True,True
+Dunn index was computed,True,False
+All FINAL_K clusters appear in augmented test,True,False
+Augmented test source summary is available,True,False
+Internal/external/augmented test metric breakdown is available,True,True

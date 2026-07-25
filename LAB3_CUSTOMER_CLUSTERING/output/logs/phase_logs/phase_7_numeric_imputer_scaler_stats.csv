@@ -1,0 +1,7 @@
+feature,imputer_strategy,train_imputer_value,scaler_center_type,scaler_center,scaler_scale
+Income,median,13675.214923956024,median_center,9.523413466046355,0.6578411215042905
+TotalSpent,median,369.0,median_center,5.91350300563827,2.7364974356774088
+TotalPurchases,median,15.0,median_center,2.772588722239781,1.0116009116784803
+Recency,median,2.323621864649927,median_center,1.2010551113915535,0.7356170526013537
+NumWebVisitsMonth,median,2.111149730718468,median_center,1.1349923462071603,0.5215820324269504
+Family_Size,median,0.0,median_center,0.0,1.0

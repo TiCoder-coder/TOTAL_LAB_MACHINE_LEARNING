@@ -1,0 +1,6 @@
+decision_item,value,explanation
+Selected FINAL_K,2,Final K selected from Phase 13.
+K values visualized in PCA,"2, 3, 4, 5, 12","Includes low-K baseline, selected K, high-K comparison, and top candidate K values."
+Main visualization purpose,K-evolution comparison,Shows how customer segments become more granular as K increases.
+Final K interpretation,Balanced segmentation,"Selected K is treated as the best compromise between separation, balance, and business usability."
+Next phase,Train final K-Means model,Phase 18 will build the final model using FINAL_K.

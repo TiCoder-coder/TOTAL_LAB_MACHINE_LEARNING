@@ -1,0 +1,15 @@
+cluster,Cluster_Label,campaign_feature,positive_count,positive_rate_percent
+0,Cluster 0,AcceptedCmp1,15,0.6427
+0,Cluster 0,AcceptedCmp2,0,0.0
+0,Cluster 0,AcceptedCmp3,3,0.1285
+0,Cluster 0,AcceptedCmp4,47,2.0137
+0,Cluster 0,AcceptedCmp5,47,2.0137
+0,Cluster 0,Response,31,1.3282
+0,Cluster 0,Complain,41,1.7566
+1,Cluster 1,AcceptedCmp1,7,0.1649
+1,Cluster 1,AcceptedCmp2,0,0.0
+1,Cluster 1,AcceptedCmp3,3,0.0707
+1,Cluster 1,AcceptedCmp4,25,0.5891
+1,Cluster 1,AcceptedCmp5,20,0.4713
+1,Cluster 1,Response,31,0.7304
+1,Cluster 1,Complain,76,1.7908

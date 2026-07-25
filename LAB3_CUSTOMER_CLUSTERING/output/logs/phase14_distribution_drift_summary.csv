@@ -1,0 +1,5 @@
+split,max_abs_percent_drift_from_train,mean_abs_percent_drift_from_train,high_drift_cluster_count,medium_drift_cluster_count,missing_cluster_count
+full,29.3891,29.3891,2,0,0
+test,30.0095,30.0095,2,0,0
+train,0.0,0.0,0,0,0
+validation,4.5759,4.5759,0,0,0

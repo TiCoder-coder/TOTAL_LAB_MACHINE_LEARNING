@@ -1,0 +1,55 @@
+{
+  "best_batch_size": 256,
+  "best_inertia": 121042712.0,
+  "best_wall_time_ms": 359.24386978149414,
+  "full_kmeans_inertia": 121024536.0,
+  "full_kmeans_wall_time_ms": 633.5330009460449,
+  "speedup_vs_full": 1.7635179170388737,
+  "inertia_increase_pct": 0.015018442210759642,
+  "pixel_match_pct": 70.440673828125,
+  "pixel_close_match_pct": 99.79095458984375,
+  "ari": 0.9953,
+  "nmi": 0.9899,
+  "max_pixel_diff": 123,
+  "mean_pixel_diff": 0.2651,
+  "label_match_pct (legacy)": 70.440673828125,
+  "deterministic": true,
+  "all_batch_results": [
+    {
+      "batch_size": 256,
+      "inertia": 121042712.0,
+      "wall_time_ms": 359.24386978149414,
+      "n_iter": 1,
+      "n_steps": 250
+    },
+    {
+      "batch_size": 512,
+      "inertia": 121415656.0,
+      "wall_time_ms": 320.706844329834,
+      "n_iter": 2,
+      "n_steps": 222
+    },
+    {
+      "batch_size": 1024,
+      "inertia": 121298728.0,
+      "wall_time_ms": 244.34733390808105,
+      "n_iter": 3,
+      "n_steps": 145
+    },
+    {
+      "batch_size": 2048,
+      "inertia": 121191952.0,
+      "wall_time_ms": 177.8419017791748,
+      "n_iter": 3,
+      "n_steps": 72
+    },
+    {
+      "batch_size": 4096,
+      "inertia": 121498272.0,
+      "wall_time_ms": 170.0742244720459,
+      "n_iter": 3,
+      "n_steps": 39
+    }
+  ],
+  "tested_at": "2026-07-10T10:58:02"
+}

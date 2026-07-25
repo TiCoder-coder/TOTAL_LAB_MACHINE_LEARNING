@@ -1,0 +1,74 @@
+@startuml
+title Flowchart quy trình xây dựng mô hình phát hiện spam email
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultTextAlignment center
+
+skinparam activity {
+  BackgroundColor #EAF4FF
+  BorderColor #2F80ED
+  FontColor #102A43
+  StartColor #16A085
+  EndColor #16A085
+  HorizontalAlignment center
+}
+
+skinparam partition {
+  BorderColor #AAB7C4
+  FontColor #102A43
+  FontStyle bold
+}
+
+start
+
+:BẮT ĐẦU;
+
+partition "DỮ LIỆU" #EAF4FF {
+  :1. Thu thập dữ liệu raw\n(spam.csv);
+
+  :2. Load dữ liệu vào Pandas;
+}
+
+partition "KHÁM PHÁ & TIỀN XỬ LÝ" #EFFFFB {
+  :3. Kiểm tra chất lượng dữ liệu raw\n(shape, missing, label lỗi,\nduplicate, outlier);
+
+  :4. EDA ban đầu trên dữ liệu raw\n(phân bố nhãn, độ dài text,\ntín hiệu spam);
+
+  :5. Clean dữ liệu\n(chuẩn hóa label, xóa missing,\nblank, duplicate);
+
+  :6. Text cleaning\n(lowercase, xóa URL, email,\nký tự đặc biệt,\nchuẩn hóa khoảng trắng);
+
+  :7. Phân tích và xử lý outlier độ dài\n(tạo clean_text, model_text,\nmodel_length);
+
+  :8. Chia dữ liệu stratified\nTrain 80% - Validation 10% - Test 10%;
+}
+
+partition "MÔ HÌNH HÓA" #F3EFFF {
+  :9. Feature engineering trên train set\n(unigram, bigram,\nkeyword signals,\nnumeric spam signals);
+
+  :10. Xây dựng feature matrix không âm\n(phù hợp Complement Naive Bayes);
+
+  :11. Train Complement Naive Bayes\n(from scratch bằng NumPy);
+}
+
+partition "TỐI ƯU HÓA" #FFF7E6 {
+  :12. Tuning hyperparameters bằng Optuna\n(alpha, threshold,\nvocabulary, feature weights);
+
+  :13. Chọn mô hình và threshold tốt nhất\n(dựa trên validation F1-score);
+}
+
+partition "ĐÁNH GIÁ" #F0FFF4 {
+  :14. Đánh giá cuối trên test set\n(accuracy, precision, recall,\nF1, confusion matrix);
+}
+
+partition "ỨNG DỤNG" #FFFBEA {
+  :15. Dự đoán email mới\n(Ham hoặc Spam);
+}
+
+:KẾT THÚC;
+
+stop
+
+@enduml

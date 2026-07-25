@@ -1,0 +1,2 @@
+split,rows,processed_features,observed_clusters,silhouette_score,davies_bouldin_score,calinski_harabasz_score,mean_centroid_distance,median_centroid_distance,std_centroid_distance,min_centroid_distance,max_centroid_distance
+validation,224,3,2,0.3687845964820498,1.0844535781414504,158.1261347116272,0.9374925689639539,0.9404044374276577,0.3264442689648147,0.1120170974252568,2.1382164374411006

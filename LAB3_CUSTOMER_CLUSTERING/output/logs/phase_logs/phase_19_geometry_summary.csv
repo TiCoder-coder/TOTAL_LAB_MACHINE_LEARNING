@@ -1,0 +1,13 @@
+﻿category,split,metric,value,rating,interpretation
+Split metric (K=5),train,Silhouette,0.23958,kem (0<S<=0.25),"Internal cohesion/separation: combine 2 van de (NOI TAI: noi trong cum gan nhau, NGOAI LAI: cac cum xa nhau)."
+Split metric (K=5),train,Davies-Bouldin,1.077721,trung_binh (1.0<=DB<1.5),Lower = better separation; combined with cohesion.
+Split metric (K=5),train,Calinski-Harabasz,508.867437,trung_binh (0.2<CH/n<=0.5),Between/within dispersion ratio (higher = better).
+Cohesion (NOI TAI),train,avg_intra_cluster_dist,1.2764037124258292,n/a,Mean distance from each sample to its cluster centroid (lower = tighter).
+Separation (NGOAI LAI),train,min_inter_cluster_dist,1.8373507411047196,n/a,Min centroid-to-centroid distance (higher = better separated clusters).
+Separation (NGOAI LAI),train,avg_inter_cluster_dist,10.778074758179361,n/a,Avg centroid-to-centroid distance (higher = clusters xa nhau).
+Split metric (K=5),validation,Silhouette,0.246537,kem (0<S<=0.25),Hold-out check on validation.
+Split metric (K=5),validation,Davies-Bouldin,1.221305,trung_binh (1.0<=DB<1.5),Hold-out DB on validation.
+Split metric (K=5),validation,Calinski-Harabasz,76.777157,trung_binh (0.2<CH/n<=0.5),Hold-out CH on validation.
+Split metric (K=5),test,Silhouette,0.150583,kem (0<S<=0.25),Hold-out check on test.
+Split metric (K=5),test,Davies-Bouldin,1.261687,trung_binh (1.0<=DB<1.5),Hold-out DB on test.
+Split metric (K=5),test,Calinski-Harabasz,1359.945987,trung_binh (0.2<CH/n<=0.5),Hold-out CH on test.

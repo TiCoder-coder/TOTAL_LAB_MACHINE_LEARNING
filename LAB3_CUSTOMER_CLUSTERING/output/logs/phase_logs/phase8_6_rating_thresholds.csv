@@ -1,0 +1,16 @@
+metric,tier_vi,thresholds
+Silhouette,rat_te,"S < 0 (rat te, structure khong ton tai)"
+Silhouette,kem,0 < S <= 0.25 (kem)
+Silhouette,trung_binh,0.25 < S <= 0.5 (trung binh)
+Silhouette,tot,0.5 < S <= 0.75 (tot)
+Silhouette,rat_tot,S > 0.75 (rat tot)
+Davies-Bouldin,rat_tot,DB < 0.5 (rat tot)
+Davies-Bouldin,tot,0.5 <= DB < 1.0 (tot)
+Davies-Bouldin,trung_binh,1.0 <= DB < 1.5 (trung binh)
+Davies-Bouldin,kem,1.5 <= DB < 2.0 (kem)
+Davies-Bouldin,rat_te,DB >= 2.0 (rat te)
+Calinski-Harabasz,rat_tot,CH/n_samples > 1.0 (rat tot)
+Calinski-Harabasz,tot,0.5 < CH/n_samples <= 1.0 (tot)
+Calinski-Harabasz,trung_binh,0.2 < CH/n_samples <= 0.5 (trung binh)
+Calinski-Harabasz,kem,0.1 < CH/n_samples <= 0.2 (kem)
+Calinski-Harabasz,rat_te,CH/n_samples <= 0.1 (rat te)

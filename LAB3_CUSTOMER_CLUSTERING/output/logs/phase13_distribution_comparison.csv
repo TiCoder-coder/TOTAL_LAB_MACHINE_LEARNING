@@ -1,0 +1,5 @@
+model_name,cluster,customers,percent
+Scikit-learn Final KMeans,0,1006,56.1384
+Scikit-learn Final KMeans,1,786,43.8616
+PyTorch CPU,0,1006,56.1384
+PyTorch CPU,1,786,43.8616

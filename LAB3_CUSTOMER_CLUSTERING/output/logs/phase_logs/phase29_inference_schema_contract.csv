@@ -1,0 +1,27 @@
+﻿column,requirement_level,inference_handling
+Year_Birth,required,Must exist in new raw data.
+Education,required,Must exist in new raw data.
+Marital_Status,required,Must exist in new raw data.
+Income,required,Must exist in new raw data.
+Kidhome,required,Must exist in new raw data.
+Teenhome,required,Must exist in new raw data.
+Dt_Customer,required,Must exist in new raw data.
+Recency,required,Must exist in new raw data.
+MntWines,required,Must exist in new raw data.
+MntFruits,required,Must exist in new raw data.
+MntMeatProducts,required,Must exist in new raw data.
+MntFishProducts,required,Must exist in new raw data.
+MntSweetProducts,required,Must exist in new raw data.
+MntGoldProds,required,Must exist in new raw data.
+NumDealsPurchases,required,Must exist in new raw data.
+NumWebPurchases,required,Must exist in new raw data.
+NumCatalogPurchases,required,Must exist in new raw data.
+NumStorePurchases,required,Must exist in new raw data.
+NumWebVisitsMonth,required,Must exist in new raw data.
+AcceptedCmp1,required,Must exist in new raw data.
+AcceptedCmp2,required,Must exist in new raw data.
+AcceptedCmp3,required,Must exist in new raw data.
+AcceptedCmp4,required,Must exist in new raw data.
+AcceptedCmp5,required,Must exist in new raw data.
+ID,optional,Generated as INFER_000000... if missing.
+Response,optional,Filled with 0 if missing; not used as a clustering target.

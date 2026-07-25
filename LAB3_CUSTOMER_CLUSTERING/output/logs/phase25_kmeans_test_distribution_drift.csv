@@ -1,0 +1,3 @@
+cluster,Cluster_Label,train_customers,train_percent,validation_customers,validation_percent,test_customers,test_percent,is_missing_cluster_in_test,test_minus_train_percent,test_minus_validation_percent,abs_test_minus_train_percent,abs_test_minus_validation_percent,test_drift_level_from_train
+0,Cluster 0,1006,56.1384,136,60.7143,1192,26.1289,False,-30.0095,-34.5854,30.0095,34.5854,High
+1,Cluster 1,786,43.8616,88,39.2857,3370,73.8711,False,30.0095,34.5854,30.0095,34.5854,High

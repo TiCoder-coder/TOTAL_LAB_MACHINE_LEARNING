@@ -1,0 +1,2 @@
+split,n_samples,silhouette_score,silhouette_rating,davies_bouldin_score,davies_bouldin_rating,calinski_harabasz_score,calinski_harabasz_rating
+validation,224,0.368785,trung_binh (0.25<S<=0.5),1.084454,trung_binh (1.0<=DB<1.5),158.126135,tot (0.5<CH/n<=1.0)

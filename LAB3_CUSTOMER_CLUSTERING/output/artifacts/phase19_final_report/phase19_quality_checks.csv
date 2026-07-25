@@ -1,0 +1,12 @@
+﻿check,value,critical
+Phase 25 completed before Phase 26,True,True
+Phase 23 test-only evaluation is available,True,True
+Final report is K-Means only,True,True
+Phase 1 to Phase 25 completion flags checked,True,False
+All Phase 1 to Phase 25 flags are complete,False,False
+Final overview table is available,True,True
+Executive summary table is available,True,True
+Persona summary table is available,True,True
+Recommendation summary table is available,True,True
+Phase 25 file manifest is available,True,True
+Phase 26 does not refit any model,True,True

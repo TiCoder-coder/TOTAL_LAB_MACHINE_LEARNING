@@ -1,0 +1,3 @@
+﻿cluster,Cluster_Label,persona_name,priority_level,customers,percent_of_full,income_mean,total_spent_mean,recency_mean,business_meaning,recommended_strategy,preferred_message
+0,Cluster 0,High-Value Recent Buyers,Very High,2334,35.4819,17276.4176,893.6881,2.0953,"Nhóm khách hàng chi tiêu cao và tương tác gần đây, có giá trị ưu tiên cho giữ chân và upsell.","VIP retention, premium bundles, personalized cross-sell.","Exclusive reward, premium value, early access."
+1,Cluster 1,Digital-Oriented Buyers,High,4244,64.5181,9180.7164,401.6357,4.444,"Nhóm có xu hướng mua qua kênh web, phù hợp với chiến dịch digital và remarketing.","Email, website personalization, retargeting, online coupons.","Convenience, quick purchase, online-only offer."

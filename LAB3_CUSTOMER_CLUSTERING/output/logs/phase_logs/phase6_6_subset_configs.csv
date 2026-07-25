@@ -1,0 +1,4 @@
+subset_id,n_features_input,feature_space_mode,include_categorical,features,description
+P1_pc1_only,1,pca_component_space,False,PC1,PC1 only from Phase 8 selected PCA space.
+P2_pc1_pc2,2,pca_component_space,False,"PC1, PC2",First 2 PCA components from Phase 8 selected space.
+PALL_all_pcs,3,pca_component_space,False,"PC1, PC2, PC3",All 3 PCA components used by Phase 8.

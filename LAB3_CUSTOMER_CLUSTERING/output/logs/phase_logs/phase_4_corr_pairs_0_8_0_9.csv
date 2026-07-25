@@ -1,0 +1,4 @@
+feature_A,feature_B,r,abs_r,direction,strength,in_range_0.8_0.9
+TotalSpent_Raw,MntWines,0.8903,0.8903,positive,high (0.8<=|r|<0.9),Yes
+TotalSpent_Raw,MntMeatProducts,0.8423,0.8423,positive,high (0.8<=|r|<0.9),Yes
+TotalPurchases_Raw,NumStorePurchases,0.8173,0.8173,positive,high (0.8<=|r|<0.9),Yes

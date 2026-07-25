@@ -1,0 +1,3 @@
+model,validation_RMSE_reference,test_MAE,test_RMSE,test_R2,test_MAPE_percent,source
+Stacking Ensemble,45081.32051477379,28213.44295439006,43096.56322236116,0.8589057427997022,15.927646241711404,Existing final stacking model from Phase 10/11.
+Linear Regression (Lasso),69005.70553031263,47642.29532400341,65027.109137868385,0.6787723241052237,28.39036487240265,Best linear validation configuration retrained on train+validation.

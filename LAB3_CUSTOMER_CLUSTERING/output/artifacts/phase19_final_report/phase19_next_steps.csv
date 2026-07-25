@@ -1,0 +1,6 @@
+﻿step,action,owner
+1,Use the Phase 25 final package for reporting or deployment experiments.,Data / ML team
+2,Present cluster personas and marketing recommendations to business stakeholders.,Marketing / Business team
+3,"Track campaign KPIs by cluster such as conversion rate, repeat purchase rate, and revenue per customer.",Marketing analytics team
+4,Monitor cluster distribution drift when new data is scored.,Data / ML team
+5,Retrain and re-profile clusters when customer behavior changes meaningfully.,Data / ML team

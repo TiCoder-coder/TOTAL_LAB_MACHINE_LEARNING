@@ -1,0 +1,104 @@
+@startuml
+title Sơ đồ quá trình SHAP Feature Selection
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultTextAlignment center
+
+skinparam activity {
+  BackgroundColor #EAF4FF
+  BorderColor #2F80ED
+  FontColor #102A43
+  StartColor #16A085
+  EndColor #111111
+  DiamondBackgroundColor #FFF4CC
+  DiamondBorderColor #D68910
+  HorizontalAlignment center
+}
+
+skinparam partition {
+  BorderColor #333333
+  FontColor #111111
+  FontStyle bold
+}
+
+start
+
+:Input ma trận đặc trưng ban đầu\nX_train, X_val, X_test\n5019 features;
+
+:Input nhãn huấn luyện\ny_train;
+
+partition "1. Train mô hình tạm cho SHAP" #EAF4FF {
+  if (Đã có best_alpha?) then (Có)
+    :Dùng best_alpha\nđã được tuning trước đó;
+  else (Chưa)
+    :Dùng alpha mặc định = 0.1\nđể chạy SHAP tạm thời;
+  endif
+
+  :Khởi tạo Complement Naive Bayes;
+
+  :Train mô hình tạm\nđể shap có thể nhận diện\nfeature nào tốt hơn;
+
+  :Output mô hình tạm;
+}
+
+partition "2. Cấu hình cho SHAP" #EFFFFB {
+  :Đặt random seed = 42\nđể kết quả có thể ổn định hơn khi lặp lại;
+
+  :Chọn BACKGROUND_SIZE = 20\nlà dữ liệu đại diện cho trạng thái bình thường\ncủa mô hình trước khi xét từng feature;
+
+  :Chọn EXPLAIN_SIZE = 20\nmẫu cần giải thích trong mỗi lần chạy;
+
+  :Tạo dữ liệu nền và dữ liệu cần giải thích\ntrước khi rút gọn feature để chạy SHAP;
+}
+
+partition "3. Chọn lại feature trước khi chạy SHAP" #FFF7E6 {
+  :Lọc bớt những feature gần như không xuất hiện\nhoặc ít có tác động;
+
+  :Sắp xếp feature theo activity;
+
+  :Chọn trước 300 feature\ncó activity cao nhất;
+
+  :Tạo vị trí cho 300 feature được chọn;
+
+  :Rút gọn dữ liệu SHAP;
+}
+
+partition "4. Tính SHAP values" #F3EFFF {
+  :Tạo hàm dự đoán;
+
+  :Khôi phục input từ 300 feature\nvề đủ 5019 feature\nbằng cách điền 0 vào feature còn lại;
+
+  :Đo từng feature làm xác suất Spam\nthay đổi bao nhiêu;
+
+  :Khởi tạo SHAP KernelExplainer;
+}
+
+partition "5. Tính độ quan trọng của feature" #F0FFF4 {
+  :Chuẩn hóa shape về dạng\nsamples x features x classes;
+
+  :Xác định vị trí class Spam;
+
+  :Lấy SHAP values của class Spam;
+
+  :Tính mean absolute SHAP\ncho từng feature;
+}
+
+partition "6. Chọn top feature bằng SHAP" #FFF0F0 {
+  :Sắp xếp feature theo\nshap_importance;
+
+  :Chọn TOP_K feature\nquan trọng nhất;
+
+  :Lấy vị trí feature được giữ lại;
+
+  :Lấy tên các feature quan trọng;
+
+  :Hiển thị top SHAP features;
+}
+
+:Output cuối cùng\nX_train, X_val, X_test\nsau SHAP Feature Selection\n300 features;
+
+stop
+
+@enduml

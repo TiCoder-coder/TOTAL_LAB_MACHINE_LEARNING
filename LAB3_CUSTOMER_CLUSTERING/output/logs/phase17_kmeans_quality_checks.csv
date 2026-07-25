@@ -1,0 +1,11 @@
+check,value,critical
+Phase 22 completed before Phase 24,True,True
+Phase 23 test-only evaluation completed before Phase 24,True,True
+Final K-Means model is fitted,True,True
+Final model centroid count equals FINAL_K,True,True
+K-Means train labels match train rows,True,True
+Phase 18 validation metrics are available,True,True
+Phase 23 test-only metric summary is available,True,True
+Cluster profiles are available for FINAL_K clusters,True,True
+Persona table is available for FINAL_K clusters,True,True
+Phase 24 uses K-Means only,True,True

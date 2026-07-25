@@ -1,0 +1,4 @@
+k,n_samples,n_clusters,silhouette_score,silhouette_rating,davies_bouldin_score,davies_bouldin_rating,calinski_harabasz_score,calinski_harabasz_rating,avg_intra_cluster_dist,min_inter_cluster_dist,avg_inter_cluster_dist
+2,1792,2,0.435517,trung_binh (0.25<S<=0.5),0.926859,tot (0.5<=DB<1.0),1866.210755,rat_tot (CH/n>1.0),0.8472669134366785,1.828254937992917,1.828254937992917
+5,1792,5,0.306978,trung_binh (0.25<S<=0.5),1.126816,trung_binh (1.0<=DB<1.5),1196.246148,tot (0.5<CH/n<=1.0),0.6219694719646098,1.0269392408830564,1.6530882503635755
+12,1792,12,0.276472,trung_binh (0.25<S<=0.5),1.044048,trung_binh (1.0<=DB<1.5),936.282955,tot (0.5<CH/n<=1.0),0.4669228377068579,0.684561039236854,1.592434156867604

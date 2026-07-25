@@ -1,0 +1,10 @@
+metric,value,direction,meaning
+Inertia / WCSS,5563.701631705408,lower is better for same K/data,Tong squared distance cua test samples toi centroid duoc gan.
+WCSS per sample,1.219575105590839,lower is better for same K/data,"WCSS chia cho so mau test, de de so sanh khi row count thay doi."
+Silhouette score,0.2766603888246397,higher is better,Do moi sample gan voi cum cua no tot hon cum gan nhat khac bao nhieu.
+Davies-Bouldin score,1.4379618098277054,lower is better,Ty le giua do phan tan noi cum va do tach biet giua cac centroid.
+Calinski-Harabasz score,1519.9283966186647,higher is better,Ty le between-cluster dispersion tren within-cluster dispersion.
+Dunn index,0.004010314482214139,higher is better,Min separation giua cum chia cho max diameter noi cum.
+Negative silhouette percent,12.319158263919332,lower is better,"Ty le test samples co silhouette am, tuc co dau hieu gan nham cum."
+Balance ratio,0.3537091988130564,higher is better,Min cluster size chia cho max cluster size tren test.
+Cluster size CV,0.4774221832529592,lower is more balanced,He so bien thien cua kich thuoc cum tren test.

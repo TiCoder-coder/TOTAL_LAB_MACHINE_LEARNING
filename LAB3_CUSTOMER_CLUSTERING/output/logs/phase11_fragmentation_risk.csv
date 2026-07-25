@@ -1,0 +1,12 @@
+k,observed_clusters,small_cluster_count_under_3pct,small_cluster_count_under_5pct,smallest_cluster_percent,largest_cluster_percent,fragmentation_risk,is_selected_final_k
+2,2,0,0,45.0893,54.9107,Low,True
+3,3,0,0,32.2545,35.3795,Low,False
+4,4,0,0,20.9263,27.7902,Low,False
+5,5,0,0,14.7879,23.9397,Low,False
+6,6,0,0,13.5603,21.875,Low,False
+7,7,0,0,10.9933,21.317,Low,False
+8,8,1,1,0.4464,20.8147,High,False
+9,9,1,1,0.4464,20.0335,High,False
+10,10,1,1,0.4464,19.4754,High,False
+11,11,1,1,0.4464,13.4487,High,False
+12,12,1,1,0.4464,12.5,High,False

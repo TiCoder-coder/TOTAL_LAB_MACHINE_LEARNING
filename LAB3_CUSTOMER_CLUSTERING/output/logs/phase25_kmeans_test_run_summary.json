@@ -1,0 +1,39 @@
+{
+    "phase": "Phase 23 - K-Means Test-Only Evaluation",
+    "created_at": "2026-07-10T02:41:21.216163",
+    "final_k": 2,
+    "test_rows": 4562,
+    "test_features": 3,
+    "silhouette_score": 0.2766603888246397,
+    "davies_bouldin_score": 1.4379618098277054,
+    "calinski_harabasz_score": 1519.9283966186647,
+    "dunn_index": 0.004010314482214139,
+    "inertia_wcss": 5563.701631705408,
+    "wcss_per_sample": 1.219575105590839,
+    "balance_ratio": 0.3537091988130564,
+    "cluster_size_cv": 0.4774221832529592,
+    "missing_cluster_count": 0,
+    "negative_silhouette_percent": 12.319158263919332,
+    "csv_logs_saved": [
+        "phase25_kmeans_test_quality_checks.csv",
+        "phase25_kmeans_test_summary.csv",
+        "phase25_kmeans_test_metric_details.csv",
+        "phase25_test_source_metric_summary.csv",
+        "phase25_test_source_cluster_distribution.csv",
+        "phase25_kmeans_test_cluster_balance.csv",
+        "phase25_kmeans_test_cluster_distribution.csv",
+        "phase25_kmeans_test_per_cluster_silhouette_wcss.csv",
+        "phase25_kmeans_test_distribution_drift.csv",
+        "phase25_optional_label_metric_status.csv",
+        "phase25_kmeans_test_predictions.csv",
+        "phase25_kmeans_test_dunn_detail.csv"
+    ],
+    "plots_saved": [
+        "phase25_kmeans_test_metric_summary.png",
+        "phase25_test_source_metric_breakdown.png",
+        "phase25_kmeans_test_pca_projection.png",
+        "phase25_kmeans_test_cluster_distribution.png",
+        "phase25_kmeans_test_silhouette_by_cluster.png",
+        "phase25_kmeans_test_centroid_distance_wcss.png"
+    ]
+}

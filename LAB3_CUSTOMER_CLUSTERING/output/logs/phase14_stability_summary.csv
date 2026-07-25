@@ -1,0 +1,9 @@
+summary_item,value
+FINAL_K,2
+Overall stability status,Needs Review
+Overall stability level,Unstable / High drift signal
+Warning / review rule count,4
+High severity rule count,2
+Train silhouette,0.409863
+Validation silhouette,0.368785
+Test silhouette,0.27666

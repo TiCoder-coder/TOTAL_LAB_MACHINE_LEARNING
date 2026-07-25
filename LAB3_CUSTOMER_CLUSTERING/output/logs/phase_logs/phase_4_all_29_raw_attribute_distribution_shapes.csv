@@ -1,0 +1,30 @@
+feature,feature_type,shape_or_pattern,skewness,kurtosis,tail_or_pattern_note
+ID,numeric,bimodal/multimodal,0.0293,-1.2102,"skew thấp: phân phối tương đối cân quanh trung tâm | short/light tail: kurtosis=-1.21, đuôi mỏng hơn normal"
+Year_Birth,numeric,normal,-0.2,-0.1926,"skew thấp: phân phối tương đối cân quanh trung tâm | tail gần normal: kurtosis=-0.19 | gap: có khoảng trống dữ liệu quanh [1903.8, 1908.7]"
+Education,categorical/date,categorical frequency,,,Top category 'Graduation' có 913 rows; categorical feature không dùng skew/kurtosis.
+Marital_Status,categorical/date,categorical frequency,,,Top category 'Married' có 705 rows; categorical feature không dùng skew/kurtosis.
+Income,numeric,right-skewed + heavy tail,7.5192,171.5803,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=83.8K kéo tới max=666.7K | gap: có khoảng trống dữ liệu quanh [167964.0, 201210.8]"
+Kidhome,numeric,right-skewed,0.6226,-0.7545,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | tail gần normal: kurtosis=-0.75"
+Teenhome,numeric,normal,0.4138,-0.9874,skew thấp: phân phối tương đối cân quanh trung tâm | tail gần normal: kurtosis=-0.99
+Dt_Customer,categorical/date,date trend,,,"Date feature: hiển thị số khách theo tháng, không đọc long-tail như numeric."
+Recency,numeric,bimodal/multimodal,0.0108,-1.1744,"skew thấp: phân phối tương đối cân quanh trung tâm | short/light tail: kurtosis=-1.17, đuôi mỏng hơn normal"
+MntWines,numeric,right-skewed,1.2334,0.7529,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=998.3 kéo tới max=1.5K"
+MntFruits,numeric,right-skewed + heavy tail,2.0836,3.9142,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=127.0 kéo tới max=199.0"
+MntMeatProducts,numeric,right-skewed + heavy tail,2.1509,5.99,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=691.3 kéo tới max=1.7K | gap: có khoảng trống dữ liệu quanh [1035.0, 1121.2]"
+MntFishProducts,numeric,right-skewed + heavy tail,1.919,3.1121,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=168.0 kéo tới max=259.0"
+MntSweetProducts,numeric,right-skewed + heavy tail,2.1346,4.4143,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=126.0 kéo tới max=263.0 | gap: có khoảng trống dữ liệu quanh [210.4, 223.6]"
+MntGoldProds,numeric,right-skewed + heavy tail,1.9223,3.8229,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=163.9 kéo tới max=362.0 | gap: có khoảng trống dữ liệu quanh [271.5, 325.8]"
+NumDealsPurchases,numeric,right-skewed + heavy tail,2.5485,9.8808,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=6.00 kéo tới max=15.0 | gap: có khoảng trống dữ liệu quanh [2.2, 5.2]"
+NumWebPurchases,numeric,right-skewed + heavy tail,1.5694,7.1535,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=9.00 kéo tới max=27.0 | gap: có khoảng trống dữ liệu quanh [12.2, 13.5]"
+NumCatalogPurchases,numeric,right-skewed + heavy tail,2.0116,9.0169,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | long-tail: vùng sau p95=9.00 kéo tới max=28.0 | gap: có khoảng trống dữ liệu quanh [19.6, 22.4]"
+NumStorePurchases,numeric,right-skewed,0.7163,-0.6096,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | tail gần normal: kurtosis=-0.61 | gap: có khoảng trống dữ liệu quanh [1.3, 3.2]"
+NumWebVisitsMonth,numeric,bimodal/multimodal,0.3144,2.3339,"skew thấp: phân phối tương đối cân quanh trung tâm | heavy tail: kurtosis=+2.33, đuôi dày hơn normal | gap: có khoảng trống dữ liệu quanh [12.0, 15.0]"
+AcceptedCmp3,numeric,right-skewed + heavy tail,3.2207,8.3823,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+8.38, đuôi dày hơn normal"
+AcceptedCmp4,numeric,right-skewed + heavy tail,3.3808,9.4407,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+9.44, đuôi dày hơn normal"
+AcceptedCmp5,numeric,right-skewed + heavy tail,3.236,8.4809,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+8.48, đuôi dày hơn normal"
+AcceptedCmp1,numeric,right-skewed + heavy tail,3.5598,10.6843,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+10.68, đuôi dày hơn normal"
+AcceptedCmp2,numeric,right-skewed + heavy tail,9.082,80.5732,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+80.57, đuôi dày hơn normal"
+Complain,numeric,right-skewed + heavy tail,9.3143,84.8512,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+84.85, đuôi dày hơn normal"
+Z_CostContact,numeric,constant / insufficient variation,,,Không đủ biến thiên để đọc skew/tail.
+Z_Revenue,numeric,constant / insufficient variation,,,Không đủ biến thiên để đọc skew/tail.
+Response,numeric,right-skewed,1.9855,1.9446,"right tail: mean > median, nhiều giá trị lớn kéo đuôi sang phải | heavy tail: kurtosis=+1.94, đuôi dày hơn normal"

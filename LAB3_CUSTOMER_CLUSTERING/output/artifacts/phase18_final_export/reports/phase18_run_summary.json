@@ -1,0 +1,17 @@
+{
+    "phase": "Phase 25 — Export Final Artifacts",
+    "created_at": "2026-07-10T02:41:22.262471",
+    "project_name": "CUSTOMER CLUSTERING",
+    "selected_final_model_name": "K-Means",
+    "decision_mode": "K-Means only",
+    "final_k": 2,
+    "export_dir": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export",
+    "final_package_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_package.joblib",
+    "lightweight_model_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/models/customer_clustering_final_kmeans_model.joblib",
+    "metadata_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/phase18_final_metadata.json",
+    "model_card_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/MODEL_CARD.md",
+    "manifest_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_final_export/reports/phase18_file_manifest.csv",
+    "zip_path": "/Users/ticoder-coder/Documents/MACHINE-LEARNING/LAB/CUSTOMER_CLUSTERING_LATEST/output/artifacts/phase18_customer_clustering_final_export.zip",
+    "exported_file_count": 36,
+    "total_export_size_mb": 8.882303
+}

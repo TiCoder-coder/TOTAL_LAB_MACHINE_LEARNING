@@ -1,0 +1,3 @@
+﻿model_name,rows,observed_clusters,inertia,silhouette_score,davies_bouldin_score,calinski_harabasz_score,mean_assigned_centroid_distance,median_assigned_centroid_distance,ari_to_sklearn_final,nmi_to_sklearn_final,matched_accuracy_to_sklearn_percent
+Scikit-learn Final KMeans,1792,2,1686.5362257068618,0.4098633814755025,0.9732202542616495,1610.625230183468,0.9068831743827513,0.8887731709198876,1.0,1.0,100.0
+PyTorch CPU,1792,2,1686.5362548828125,0.4098633814755025,0.9732202542616495,1610.625230183468,0.9068831735324177,0.8887731639795484,1.0,1.0,100.0

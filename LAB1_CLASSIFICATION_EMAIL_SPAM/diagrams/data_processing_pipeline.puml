@@ -1,0 +1,144 @@
+@startuml DataProcessingPipeline
+!theme plain
+
+title **Email Spam Classification - Data Processing Pipeline**
+
+|== 1. READ RAW DATA ==|
+|#AntiqueWhite|**Input:** spam.csv (43,849 rows)|
+start
+:Load data with pandas;
+:Scan columns to identify label & text;
+:Rename columns if needed;
+note right
+  Keep only essential columns
+  - label (ham/spam)
+  - text (email content)
+end note
+
+|== 2. NORMALIZE LABELS ==|
+:Map labels to numeric;
+note right
+  ham → 0
+  spam → 1
+end note
+:Verify no invalid/missing labels;
+
+|== 3. CHECK & HANDLE MISSING DATA ==|
+if (Missing/Invalid rows?) then (Yes)
+  :Remove 2,192 invalid rows;
+  :Remove 3 duplicate-header rows;
+  note right
+    Total removed: 2,195 rows
+    Remaining: 41,654 rows
+  end note
+else (No)
+  :Proceed to next step;
+endif
+
+|== 4. NORMALIZE RAW TEXT ==|
+:Convert text to string type;
+:Store original in raw_text column;
+note right
+  Keep raw_text for:
+  - EDA analysis
+  - Before/after comparison
+end note
+
+|== 5. CREATE LENGTH STATISTICS ==|
+:Calculate raw_char_length;
+:Calculate raw_word_count;
+note right
+  Record percentiles:
+  - q25, q50, q75
+  - q95, q99
+end note
+:Visualize distribution;
+
+|== 6. CLEAN TEXT ==|
+|#LightYellow|**Process: Text Cleaning**|
+:Convert to lowercase;
+:Remove URLs (regex);
+:Remove email addresses (regex);
+:Remove special characters;
+:Normalize whitespace;
+:Trim leading/trailing spaces;
+:Store in clean_text column;
+note right
+  clean_text ready for
+  feature engineering
+end note
+
+|== 7. RECALCULATE LENGTH ==|
+:Calculate clean_length;
+:Compare with raw_word_count;
+note right
+  Track noise removed
+  by cleaning step
+end note
+if (Empty strings after cleaning?) then (Yes)
+  :Remove empty rows;
+endif
+
+|== 8. HANDLE OUTLIERS ==|
+|#LightBlue|**Process: Outlier Handling**|
+:Calculate cap threshold;
+note right
+  Based on OUTLIER_CAP_QUANTILE
+  (e.g., q95)
+end note
+:Create cap_text_to_max_words() function;
+:Apply cap to long emails;
+:Store in model_text column;
+note right
+  model_text = final input
+  for modeling
+end note
+
+|== 9. PREPARE FINAL TEXT ==|
+:Use model_text as final input;
+:Define TEXT_COLUMN_FOR_MODEL;
+note right
+  Single unified column
+  for downstream pipeline
+end note
+
+|== 10. SPLIT DATA ==|
+|#LightGreen|**Process: Train/Val/Test Split**|
+:Split with stratification;
+note right
+  Use stratify=y to maintain
+  ham/spam ratio
+end note
+note right
+  Random state fixed
+  for reproducibility
+end note
+:Split 70/15/15 or 80/10/10;
+
+|== 11. AVOID DATA LEAKAGE ==|
+|#Pink|**Data Leakage Prevention**|
+:Build vocabulary from TRAIN only;
+:Compute TF-IDF from TRAIN only;
+note right
+  Never use val/test for:
+  - Learning vocab
+  - Computing stats
+  - Selecting threshold
+  - Tuning hyperparams
+end note
+
+|== 12. VALIDATE ==|
+|#Honeydew|**Validation Checkpoints**|
+:Check no null values;
+:Verify length distribution;
+:Check label distribution;
+:Sample emails for quality;
+note right
+  Ensure data quality
+  before feature engineering
+end note
+
+|#LightGray|**Output:** Clean, validated data|
+stop
+
+@enduml

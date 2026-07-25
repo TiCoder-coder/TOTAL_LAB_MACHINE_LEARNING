@@ -1,0 +1,37 @@
+# =========================
+# Python virtual environment
+# =========================
+venv/
+.venv/
+env/
+ENV/
+
+# =========================
+# Python cache
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# Project data files
+# =========================
+CLASSIFICATION_EMAIL_SPAM/data/spam.csv
+
+# Nếu muốn chắc chắn ignore đúng file tuyệt đối trên máy sếp
+/CLASSIFICATION_EMAIL_SPAM/data/spam.csv
